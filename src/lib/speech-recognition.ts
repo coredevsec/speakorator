@@ -56,6 +56,65 @@ export function normalizeSpeechToken(token: string): string {
     .replace(/[^\p{L}\p{M}\p{N}']/gu, "");
 }
 
+export function countFillerWords(text: string): number {
+  const tokens = text.toLowerCase().match(/[\p{L}\p{M}]+(?:['’][\p{L}\p{M}]+)*/gu) ?? [];
+  const commonFillers = new Set([
+    "so",
+    "like",
+    "well",
+    "basically",
+    "actually",
+    "literally",
+  ]);
+  let count = 0;
+
+  for (let index = 0; index < tokens.length; index += 1) {
+    const token = tokens[index];
+    const nextToken = tokens[index + 1];
+    if (
+      (token === "you" && nextToken === "know") ||
+      (token === "i" && nextToken === "mean") ||
+      ((token === "kind" || token === "sort") && nextToken === "of")
+    ) {
+      count += 1;
+      index += 1;
+    } else if (
+      commonFillers.has(token) ||
+      /^(?:u+m+|u+h+m*|h+m+|hu+m+|m+m+|e+r+m?|a+h+|e+h+)$/u.test(token)
+    ) {
+      count += 1;
+    }
+  }
+
+  return count;
+}
+
+export function getUnseenTranscriptTail(previous: string[], current: string[]): string[] {
+  if (current.length === 0) return [];
+  if (current.length >= previous.length && previous.every((token, index) => token === current[index])) {
+    return current.slice(previous.length);
+  }
+  if (current.every((token, index) => token === previous[index])) return [];
+
+  const maxOverlap = Math.min(previous.length, current.length);
+  for (let overlap = maxOverlap; overlap > 0; overlap -= 1) {
+    const previousTail = previous.slice(-overlap);
+    if (previousTail.every((token, index) => token === current[index])) {
+      return current.slice(overlap);
+    }
+  }
+
+  let sharedPrefix = 0;
+  while (
+    sharedPrefix < previous.length &&
+    sharedPrefix < current.length &&
+    previous[sharedPrefix] === current[sharedPrefix]
+  ) {
+    sharedPrefix += 1;
+  }
+  return current.slice(sharedPrefix);
+}
+
 export function alignSpeechTokens(expected: string[], heard: string[], cursor: number): number {
   const heardTokens = heard.filter(Boolean);
   if (heardTokens.length === 0 || cursor >= expected.length) return cursor;

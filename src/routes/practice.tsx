@@ -23,8 +23,10 @@ import { checkSubscriptionAccess } from "../lib/subscription-access";
 import { getSamplePassages } from "../lib/sample-passages";
 import {
   alignSpeechTokens,
+  countFillerWords,
   getBrowserSpeechLanguage,
   getStoredSpeechLanguage,
+  getUnseenTranscriptTail,
   normalizeSpeechToken,
   saveSpeechLanguage,
   SPEECH_LANGUAGES,
@@ -171,6 +173,7 @@ function PracticePage() {
   const activeWordRef = useRef<HTMLSpanElement | null>(null);
   const recognitionRestartRef = useRef<number | null>(null);
   const recognitionRestartAttemptsRef = useRef(0);
+  const selfHostedTranscriptRef = useRef<string[]>([]);
 
   useEffect(() => {
     const client = supabase;
@@ -356,7 +359,13 @@ function PracticePage() {
   const samplePassages = getSamplePassages(recognitionLanguage);
   const selfHostedSpeech = useSelfHostedSpeech({
     language: recognitionLanguage,
-    onTokens: (tokens) => advanceWithTranscript(tokens.join(" ")),
+    onTokens: (tokens) => {
+      const newTokens = getUnseenTranscriptTail(selfHostedTranscriptRef.current, tokens);
+      selfHostedTranscriptRef.current = tokens;
+      const newFillers = countFillerWords(newTokens.join(" "));
+      if (newFillers > 0) setFillerCount((count) => count + newFillers);
+      advanceWithTranscript(tokens.join(" "));
+    },
   });
   const {
     configured: selfHostedConfigured,
@@ -448,10 +457,8 @@ function PracticePage() {
           if (handledFinalResults.has(i)) continue;
           handledFinalResults.add(i);
           previousInterimTokens = [];
-          const fillerMatches = r[0].transcript.match(/\b(?:um+|uh+)\b/gi);
-          if (fillerMatches?.length) {
-            setFillerCount((count) => count + fillerMatches.length);
-          }
+          const newFillers = countFillerWords(r[0].transcript);
+          if (newFillers > 0) setFillerCount((count) => count + newFillers);
           advanceWithTranscript(r[0].transcript);
         } else {
           interimText += r[0].transcript;
@@ -517,6 +524,7 @@ function PracticePage() {
     setCurrentIdx(0);
     setSpokenCount(0);
     setFillerCount(0);
+    selfHostedTranscriptRef.current = [];
     setElapsed(0);
     setInterim("");
     startTimeRef.current = null;
@@ -586,6 +594,7 @@ function PracticePage() {
     setCurrentIdx(0);
     setSpokenCount(0);
     setFillerCount(0);
+    selfHostedTranscriptRef.current = [];
     setElapsed(0);
     startTimeRef.current = null;
     setInterim("");

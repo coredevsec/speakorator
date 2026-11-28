@@ -14,6 +14,44 @@ type SpeechMessage = {
 
 const speechSocketUrl = import.meta.env["VITE_SPEECH_WS_URL"]?.trim() ?? "";
 
+function isConstraintError(error: unknown): boolean {
+  return (
+    typeof error === "object" &&
+    error !== null &&
+    "name" in error &&
+    (error.name === "OverconstrainedError" || error.name === "TypeError")
+  );
+}
+
+async function getMicrophoneStream(): Promise<MediaStream> {
+  const rawAudio: MediaTrackConstraints = {
+    channelCount: { ideal: 1 },
+    echoCancellation: false,
+    noiseSuppression: false,
+    autoGainControl: false,
+    sampleRate: { ideal: 48000 },
+  };
+
+  try {
+    return await navigator.mediaDevices.getUserMedia({ audio: rawAudio });
+  } catch (error) {
+    if (!isConstraintError(error)) throw error;
+  }
+
+  try {
+    return await navigator.mediaDevices.getUserMedia({
+      audio: {
+        echoCancellation: false,
+        noiseSuppression: false,
+        autoGainControl: false,
+      },
+    });
+  } catch (error) {
+    if (!isConstraintError(error)) throw error;
+    return navigator.mediaDevices.getUserMedia({ audio: true });
+  }
+}
+
 function getSpeechSocketConfigurationError(): string | null {
   let url: URL;
   try {
@@ -110,13 +148,7 @@ export function useSelfHostedSpeech({ language, onTokens }: SelfHostedSpeechOpti
     setStatus("connecting");
 
     try {
-      const stream = await navigator.mediaDevices.getUserMedia({
-        audio: {
-          channelCount: 1,
-          echoCancellation: true,
-          noiseSuppression: true,
-        },
-      });
+      const stream = await getMicrophoneStream();
       if (sessionRef.current !== sessionId) {
         stream.getTracks().forEach((track) => track.stop());
         return;
