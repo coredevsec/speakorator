@@ -1,0 +1,18 @@
+services:
+  - type: web
+    name: orator-speech
+    runtime: docker
+    dockerfilePath: ./speech-service/Dockerfile
+    dockerContext: ./speech-service
+    healthCheckPath: /health
+    envVars:
+      - key: WHISPER_MODEL
+        value: base
+      - key: WHISPER_DEVICE
+        value: cpu
+      - key: WHISPER_COMPUTE_TYPE
+        value: int8
+      - key: SPEECH_ALLOWED_ORIGINS
+        sync: false
+      - key: MAX_CONCURRENT_SESSIONS
+        value: 1

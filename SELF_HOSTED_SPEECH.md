@@ -34,6 +34,26 @@ speech.example.com {
 }
 ```
 
+## Deploying on Render
+
+The speech service is a Python/Faster-Whisper WebSocket server. It does not need `server.js` or `package.js`; Render can deploy it directly with the included Dockerfile.
+
+1. Push this repository to GitHub.
+2. In Render, choose **New > Blueprint** and select the repository.
+3. Render reads `render.yaml` and creates the `orator-speech` web service from `speech-service/Dockerfile`.
+4. Set `SPEECH_ALLOWED_ORIGINS` to the exact HTTPS origin of the deployed Orator app, for example `https://orator.corenator.com`. Do not include a trailing slash.
+5. Deploy the service. The first startup downloads the Whisper model and may take several minutes.
+6. Verify the service in a browser or terminal at `https://<your-render-service>.onrender.com/health`.
+7. In the Orator web app environment, set:
+
+```text
+VITE_SPEECH_WS_URL=wss://<your-render-service>.onrender.com/ws/speech
+```
+
+Redeploy Orator after changing this public environment variable. If Render keeps the service on a free tier, cold starts can make the first speech session slow or unavailable.
+
+The service origin restriction protects browser connections but is not authentication. Use a paid persistent service and rate limiting if the public endpoint is likely to receive heavy traffic.
+
 ## Operation Notes
 
 - The ASR server retains a rolling 12-second audio window in memory, discards it when the connection ends, and limits each connection to 20 minutes. It does not persist uploaded audio.
