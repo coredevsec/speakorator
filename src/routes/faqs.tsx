@@ -48,7 +48,7 @@ function FAQsPage() {
             <AccordionItem value="browsers">
               <AccordionTrigger>Which browsers work best?</AccordionTrigger>
               <AccordionContent>
-                Edge works best. Safari and Firefox also work. Chrome is not very smooth yet.
+                Edge and safari works best, firefox also work. Chrome is not very smooth yet
               </AccordionContent>
             </AccordionItem>
             <AccordionItem value="passage">
