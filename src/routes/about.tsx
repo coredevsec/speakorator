@@ -9,7 +9,13 @@ export const Route = createFileRoute("/about")({
       {
         name: "description",
         content:
-          "Learn how Corenator built Orator to help people practice public speaking with feedback on pace, clarity, filler words, and pauses.",
+          "Learn how Corenator built Orator for speaking and telemarketing practice, with voice-following scripts, simulated caller objections, and feedback on pace and filler words.",
+      },
+      { property: "og:title", content: "About Orator | Speaking and call practice" },
+      {
+        property: "og:description",
+        content:
+          "Discover Orator's voice-following speaking practice and Telemarketing mode with ready-made call scripts and a simulated caller.",
       },
       { name: "robots", content: "index, follow" },
     ],
@@ -38,6 +44,8 @@ const aboutStructuredData = {
       "@id": "https://orator.corenator.com/about#about-page",
       url: "https://orator.corenator.com/about",
       name: "About Orator",
+      description:
+        "Orator helps people rehearse speeches, presentations, and telemarketing calls with voice-following practice, ready-made scripts, and simulated caller objections.",
       mainEntity: { "@id": "https://www.corenator.com/#organization" },
     },
     {
@@ -60,7 +68,7 @@ const aboutStructuredData = {
       creator: { "@id": "https://www.corenator.com/#organization" },
       publisher: { "@id": "https://www.corenator.com/#organization" },
       description:
-        "A web app for public-speaking practice with a voice-following teleprompter, word tracking, and feedback on pace, clarity, filler words, and pauses.",
+        "A web app for public-speaking and telemarketing practice with a voice-following teleprompter, ready-made call scripts, simulated browser-voiced caller objections, and delivery feedback.",
     },
   ],
 };
@@ -84,8 +92,9 @@ function AboutPage() {
         <p className="practice-kicker">OUR STORY</p>
         <h1>Making confident speakers</h1>
         <p>
-          Orator began with a simple problem: speaking clearly should feel less intimidating. We
-          built a calm place to practice, understand your delivery, and know what to improve next.
+          Orator helps people prepare for speeches, presentations, and customer calls. Practice with
+          voice-following scripts, understand your delivery, and rehearse a response to common call
+          objections.
         </p>
       </section>
 
@@ -96,11 +105,6 @@ function AboutPage() {
           Corenator built Orator to help people become more confident speakers through practical,
           guided rehearsal. Orator brings voice-following practice and clear feedback together in
           one place.
-        </p>
-        <p>
-          Telemarketing mode brings that same practice into call preparation, with ready-made cold
-          call, product pitch, and follow-up scripts. An optional simulated caller gives voiced
-          objections so you can practice responding and return to your place in the script.
         </p>
       </section>
 
@@ -161,6 +165,25 @@ function AboutPage() {
               Now, people use Orator to prepare for presentations, interviews, exams, sermons, and
               everyday confidence. They can practice calmly, see what is improving, and take the next
               word forward.
+            </p>
+          </div>
+        </article>
+
+        <article className="about-story-row">
+          <div className="about-story-image" aria-label="Orator telemarketing practice">
+            <img
+              src="/about-practice.svg"
+              alt="A speaker practicing with delivery feedback"
+            />
+          </div>
+          <div className="about-story-copy">
+            <p className="practice-kicker">TELEMARKETING PRACTICE</p>
+            <h2>Rehearse the call, not just the pitch</h2>
+            <p>
+              Telemarketing mode includes ready-made cold-call, product-pitch, and follow-up scripts.
+              An optional browser-voiced caller speaks common objections, then Orator listens to your
+              response and resumes your script after a brief pause. The caller uses prepared prompts,
+              not generative AI.
             </p>
           </div>
         </article>
