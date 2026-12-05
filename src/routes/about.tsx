@@ -97,6 +97,11 @@ function AboutPage() {
           guided rehearsal. Orator brings voice-following practice and clear feedback together in
           one place.
         </p>
+        <p>
+          Telemarketing mode brings that same practice into call preparation, with ready-made cold
+          call, product pitch, and follow-up scripts. An optional simulated caller gives voiced
+          objections so you can practice responding and return to your place in the script.
+        </p>
       </section>
 
       <section className="about-story">

@@ -5,6 +5,7 @@ export type SelfHostedSpeechStatus = "idle" | "connecting" | "listening" | "erro
 type SelfHostedSpeechOptions = {
   language: string;
   onTokens: (tokens: string[]) => void;
+  onVoiceActivity?: (active: boolean) => void;
 };
 
 type SpeechMessage = {
@@ -75,10 +76,12 @@ function getSpeechSocketConfigurationError(): string | null {
   return null;
 }
 
-export function useSelfHostedSpeech({ language, onTokens }: SelfHostedSpeechOptions) {
+export function useSelfHostedSpeech({ language, onTokens, onVoiceActivity }: SelfHostedSpeechOptions) {
   const [status, setStatus] = useState<SelfHostedSpeechStatus>("idle");
   const [error, setError] = useState("");
   const onTokensRef = useRef(onTokens);
+  const onVoiceActivityRef = useRef(onVoiceActivity);
+  const voiceActiveRef = useRef(false);
   const languageRef = useRef(language);
   const sessionRef = useRef(0);
   const activeRef = useRef(false);
@@ -89,7 +92,14 @@ export function useSelfHostedSpeech({ language, onTokens }: SelfHostedSpeechOpti
   const processorRef = useRef<AudioWorkletNode | null>(null);
 
   onTokensRef.current = onTokens;
+  onVoiceActivityRef.current = onVoiceActivity;
   languageRef.current = language;
+
+  const setVoiceActivity = useCallback((active: boolean) => {
+    if (voiceActiveRef.current === active) return;
+    voiceActiveRef.current = active;
+    onVoiceActivityRef.current?.(active);
+  }, []);
 
   const releaseResources = useCallback((sendStop: boolean) => {
     const socket = socketRef.current;
@@ -118,9 +128,10 @@ export function useSelfHostedSpeech({ language, onTokens }: SelfHostedSpeechOpti
   const stop = useCallback(() => {
     sessionRef.current += 1;
     activeRef.current = false;
+    setVoiceActivity(false);
     releaseResources(true);
     setStatus("idle");
-  }, [releaseResources]);
+  }, [releaseResources, setVoiceActivity]);
 
   const start = useCallback(async () => {
     if (activeRef.current) return;
@@ -244,6 +255,14 @@ export function useSelfHostedSpeech({ language, onTokens }: SelfHostedSpeechOpti
       sourceRef.current = source;
       processorRef.current = processor;
       processor.port.onmessage = (event: MessageEvent<ArrayBuffer>) => {
+        if (event.data === "speech-start") {
+          setVoiceActivity(true);
+          return;
+        }
+        if (event.data === "speech-end") {
+          setVoiceActivity(false);
+          return;
+        }
         if (sessionRef.current === sessionId && socket.readyState === WebSocket.OPEN) {
           socket.send(event.data);
         }
@@ -258,15 +277,16 @@ export function useSelfHostedSpeech({ language, onTokens }: SelfHostedSpeechOpti
       setError(cause instanceof Error ? cause.message : "Could not start self-hosted speech.");
       setStatus("error");
     }
-  }, [releaseResources]);
+  }, [releaseResources, setVoiceActivity]);
 
   useEffect(
     () => () => {
       sessionRef.current += 1;
       activeRef.current = false;
+      setVoiceActivity(false);
       releaseResources(true);
     },
-    [releaseResources],
+    [releaseResources, setVoiceActivity],
   );
 
   return { configured: Boolean(speechSocketUrl), status, error, start, stop };

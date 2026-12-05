@@ -9,6 +9,8 @@ class SpeechPcmProcessor extends AudioWorkletProcessor {
     this.hasPreviousSample = false;
     this.chunk = new Int16Array(CHUNK_LENGTH);
     this.chunkLength = 0;
+    this.voiceActive = false;
+    this.silentFrames = 0;
     this.port.onmessage = (event) => {
       if (event.data === "flush") this.flush();
     };
@@ -33,6 +35,24 @@ class SpeechPcmProcessor extends AudioWorkletProcessor {
     const input = inputs[0]?.[0];
     outputs[0]?.[0]?.fill(0);
     if (!input) return true;
+
+    let sumSquares = 0;
+    for (const sample of input) sumSquares += sample * sample;
+    const rms = Math.sqrt(sumSquares / input.length);
+    if (rms >= 0.015) {
+      this.silentFrames = 0;
+      if (!this.voiceActive) {
+        this.voiceActive = true;
+        this.port.postMessage("speech-start");
+      }
+    } else if (this.voiceActive) {
+      this.silentFrames += input.length;
+      if (this.silentFrames >= sampleRate * 0.25) {
+        this.voiceActive = false;
+        this.silentFrames = 0;
+        this.port.postMessage("speech-end");
+      }
+    }
 
     for (const sample of input) {
       if (this.hasPreviousSample) {

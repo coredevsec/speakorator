@@ -222,7 +222,7 @@ function SiteFooter() {
         <div className="site-footer-bottom">
           <p className="site-footer-copy">
             <span className="site-footer-copyright" aria-hidden="true">©</span>{" "}
-            Orator 2026
+            Corenator 2026
           </p>
           <nav className="site-footer-links site-footer-socials" aria-label="Social media links">
             <a

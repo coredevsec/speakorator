@@ -77,6 +77,16 @@ function FAQsPage() {
                 It scores your pace, clarity, filler words, and pauses, then shows you what to improve.
               </AccordionContent>
             </AccordionItem>
+            <AccordionItem value="telemarketing">
+              <AccordionTrigger>What is Telemarketing practice mode?</AccordionTrigger>
+              <AccordionContent>
+                It includes three ready-made call scripts and an optional built-in caller simulation
+                that speaks common objections such as “I'm busy” and “Could you email me?” You can
+                respond aloud, then continue from the same place in your script. The prompts use
+                browser speech synthesis, and response/CTA feedback uses simple keyword cues; it is
+                not a generative AI caller or an evaluation of a real customer.
+              </AccordionContent>
+            </AccordionItem>
             <AccordionItem value="offline">
               <AccordionTrigger>Can I practice offline?</AccordionTrigger>
               <AccordionContent>No. You need internet for speech analysis.</AccordionContent>

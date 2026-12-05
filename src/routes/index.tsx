@@ -105,6 +105,10 @@ function LandingPage() {
       quote: "It is simple to paste a script, read aloud, and keep my place.",
       source: "Orator user",
     },
+    {
+      quote: "Rehearse a call opener, pause for a customer objection, then continue your script without losing your place.",
+      source: "Telemarketing mode preview",
+    },
   ];
   const [activeCommunityQuote, setActiveCommunityQuote] = useState(0);
   const [activePricingPeriod, setActivePricingPeriod] = useState<"weekly" | "monthly" | "yearly">("monthly");
@@ -275,6 +279,14 @@ function LandingPage() {
               the big day.
             </p>
           </article>
+
+          <article className="landing-feature-card">
+            <h2>Telemarketing</h2>
+            <p>
+              Rehearse cold-call openers, product pitches, and follow-ups, then practice responding
+              to common caller objections.
+            </p>
+          </article>
         </div>
       </section>
 
@@ -303,6 +315,14 @@ function LandingPage() {
             <h2>First-Class Mobile Experience</h2>
             <p>
               Optimized for mobile, practice anywhere.
+            </p>
+          </article>
+
+          <article className="landing-feature-card">
+            <h2>Telemarketing Call Practice</h2>
+            <p>
+              Rehearse ready-made call scripts, respond to simulated customer objections, and
+              review pacing, filler words, and next-step asks.
             </p>
           </article>
         </div>

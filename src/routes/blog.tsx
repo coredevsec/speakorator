@@ -115,6 +115,22 @@ const articles = [
     takeaway:
       "Aim to make the reasoning behind your answer easy to follow, even when the exact question is unexpected.",
   },
+  {
+    id: "telemarketing-call-practice",
+    category: "CALL PRACTICE",
+    title: "Rehearse cold calls and handle objections",
+    excerpt:
+      "Practice a concise opener, respond calmly to common objections, and finish with a clear next step.",
+    introduction:
+      "A useful sales call practice session is more than reading a pitch. Rehearsing the opening, listening for a concern, and making a respectful next-step ask can help you feel prepared without sounding robotic.",
+    steps: [
+      "Start with a short opener that identifies you, gives the reason for the call, and asks permission to continue.",
+      "Practice common interruptions such as “I'm busy” or “Could you email me?” Acknowledge the request, respond briefly, and respect the other person's choice.",
+      "Close with one specific, low-pressure next step, such as asking whether a short demonstration or a follow-up time would be useful.",
+    ],
+    takeaway:
+      "Orator's Telemarketing mode provides ready-made scripts, simulated voiced objections, and practice cues for pace, fillers, and calls to action. Its objection cues use simple keyword matching; they are not AI judgment or a measure of a real prospect's reaction.",
+  },
 ];
 
 function BlogPage() {

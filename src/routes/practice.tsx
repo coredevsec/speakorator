@@ -14,6 +14,7 @@ import {
   ArrowLeft,
   LockKeyhole,
   Palette,
+  PhoneCall,
   Sparkles,
   AlignLeft,
 } from "lucide-react";
@@ -39,6 +40,14 @@ import {
   type PresentationPreferences,
 } from "../lib/presentation-preferences";
 import { useSelfHostedSpeech } from "../hooks/use-self-hosted-speech";
+import {
+  CALLER_OBJECTIONS,
+  getCallTone,
+  hasCallToAction,
+  scoreObjectionResponse,
+  TELEMARKETING_SCRIPTS,
+  type CallerObjection,
+} from "../lib/telemarketing";
 
 export const Route = createFileRoute("/practice")({
   head: () => ({
@@ -79,6 +88,8 @@ type SpeechRecognitionLike = {
   onaudiostart: (() => void) | null;
   onaudioend: (() => void) | null;
   onresult: ((e: SpeechRecognitionEventLike) => void) | null;
+  onspeechstart: (() => void) | null;
+  onspeechend: (() => void) | null;
   onend: (() => void) | null;
   onerror: ((e: { error?: string }) => void) | null;
   start: () => void;
@@ -97,6 +108,12 @@ function splitWords(text: string): string[] {
 }
 
 type Phase = "input" | "reading" | "done";
+type PracticeMode = "standard" | "telemarketing";
+
+type RoleplayResult = {
+  objection: string;
+  handled: boolean;
+};
 
 type SavedPractice = {
   id: string;
@@ -127,6 +144,15 @@ function PracticePage() {
     getPresentationPreferences(""),
   );
   const [phase, setPhase] = useState<Phase>("input");
+  const [practiceMode, setPracticeMode] = useState<PracticeMode>("standard");
+  const [roleplayEnabled, setRoleplayEnabled] = useState(true);
+  const [selectedTelemarketingScript, setSelectedTelemarketingScript] = useState("");
+  const [activeObjection, setActiveObjection] = useState<CallerObjection | null>(null);
+  const [roleplayResponse, setRoleplayResponse] = useState("");
+  const [roleplayListening, setRoleplayListening] = useState(false);
+  const [roleplayResults, setRoleplayResults] = useState<RoleplayResult[]>([]);
+  const [spokenTranscript, setSpokenTranscript] = useState("");
+  const [talkSeconds, setTalkSeconds] = useState(0);
   const [text, setText] = useState("");
   const [words, setWords] = useState<string[]>([]);
   const normalized = useMemo(() => words.map(normalizeSpeechToken), [words]);
@@ -174,6 +200,31 @@ function PracticePage() {
   const recognitionRestartRef = useRef<number | null>(null);
   const recognitionRestartAttemptsRef = useRef(0);
   const selfHostedTranscriptRef = useRef<string[]>([]);
+  const practiceModeRef = useRef<PracticeMode>("standard");
+  const roleplayEnabledRef = useRef(true);
+  const objectionActiveRef = useRef(false);
+  const responseModeRef = useRef(false);
+  const objectionIndexRef = useRef(0);
+  const roleplayResponseRef = useRef("");
+  const spokenTranscriptRef = useRef("");
+  const talkSecondsRef = useRef(0);
+  const voiceSegmentStartRef = useRef<number | null>(null);
+  const speechLanguageBeforeTelemarketingRef = useRef<SpeechLanguage | "">("");
+
+  practiceModeRef.current = practiceMode;
+  roleplayEnabledRef.current = roleplayEnabled;
+
+  const recordVoiceActivity = useCallback((active: boolean) => {
+    if (active) {
+      if (voiceSegmentStartRef.current === null) voiceSegmentStartRef.current = Date.now();
+      return;
+    }
+    if (voiceSegmentStartRef.current !== null) {
+      talkSecondsRef.current += (Date.now() - voiceSegmentStartRef.current) / 1000;
+      voiceSegmentStartRef.current = null;
+      setTalkSeconds(talkSecondsRef.current);
+    }
+  }, []);
 
   useEffect(() => {
     const client = supabase;
@@ -309,6 +360,10 @@ function PracticePage() {
     if (phase !== "reading") return;
     const id = setInterval(() => {
       if (startTimeRef.current) setElapsed((Date.now() - startTimeRef.current) / 1000);
+      const activeSegment = voiceSegmentStartRef.current
+        ? (Date.now() - voiceSegmentStartRef.current) / 1000
+        : 0;
+      setTalkSeconds(talkSecondsRef.current + activeSegment);
     }, 500);
     return () => clearInterval(id);
   }, [phase]);
@@ -332,23 +387,52 @@ function PracticePage() {
     }
     setListening(false);
     setInterim("");
+    setRoleplayListening(false);
+    recordVoiceActivity(false);
     stopSelfHostedRef.current();
-  }, []);
+  }, [recordVoiceActivity]);
 
   const advanceWithTranscript = useCallback(
     (transcript: string) => {
+      if (responseModeRef.current) {
+        roleplayResponseRef.current = `${roleplayResponseRef.current} ${transcript}`.trim();
+        setRoleplayResponse(roleplayResponseRef.current);
+        return;
+      }
+      if (objectionActiveRef.current) return;
       const heard = splitWords(transcript).map(normalizeSpeechToken);
       if (heard.length === 0) return;
       const targetWords = normalizedWordsRef.current;
       const cursor = alignSpeechTokens(targetWords, heard, cursorRef.current);
       if (cursor !== cursorRef.current) {
+        spokenTranscriptRef.current = `${spokenTranscriptRef.current} ${transcript}`.trim();
+        setSpokenTranscript(spokenTranscriptRef.current);
         if (!startTimeRef.current) startTimeRef.current = Date.now();
         cursorRef.current = cursor;
         setCurrentIdx(cursor);
         setSpokenCount(cursor);
+        const interruptionPoints = [0.32, 0.68];
+        const interruptionPoint = interruptionPoints[objectionIndexRef.current];
+        if (
+          practiceModeRef.current === "telemarketing" &&
+          roleplayEnabledRef.current &&
+          interruptionPoint !== undefined &&
+          cursor >= Math.ceil(targetWords.length * interruptionPoint)
+        ) {
+          const objection = CALLER_OBJECTIONS[objectionIndexRef.current];
+          objectionIndexRef.current += 1;
+          objectionActiveRef.current = true;
+          responseModeRef.current = false;
+          roleplayResponseRef.current = "";
+          setRoleplayResponse("");
+          setActiveObjection(objection);
+          stopRecognition();
+          return;
+        }
         if (cursor >= targetWords.length && targetWords.length > 0) {
           stopRecognition();
           setPhase("done");
+          if (practiceModeRef.current === "telemarketing") setControlsVisible(true);
         }
       }
     },
@@ -366,6 +450,7 @@ function PracticePage() {
       if (newFillers > 0) setFillerCount((count) => count + newFillers);
       advanceWithTranscript(tokens.join(" "));
     },
+    onVoiceActivity: recordVoiceActivity,
   });
   const {
     configured: selfHostedConfigured,
@@ -390,6 +475,19 @@ function PracticePage() {
     if (selfHostedError) setMicError(selfHostedError);
   }, [selfHostedError]);
 
+  useEffect(() => {
+    if (micError) setRoleplayListening(false);
+  }, [micError]);
+
+  useEffect(() => {
+    if (!activeObjection || !window.speechSynthesis) return;
+    window.speechSynthesis.cancel();
+    const utterance = new SpeechSynthesisUtterance(activeObjection.prompt);
+    utterance.lang = recognitionLanguage;
+    window.speechSynthesis.speak(utterance);
+    return () => window.speechSynthesis.cancel();
+  }, [activeObjection, recognitionLanguage]);
+
   const startRecognition = useCallback(() => {
     if (selfHostedConfigured) {
       setMicError(null);
@@ -413,6 +511,8 @@ function PracticePage() {
     rec.onaudiostart = () => {
       if (recogRef.current === rec) setListening(true);
     };
+    rec.onspeechstart = () => recordVoiceActivity(true);
+    rec.onspeechend = () => recordVoiceActivity(false);
     rec.onaudioend = () => {
       if (recogRef.current === rec) setListening(false);
     };
@@ -492,6 +592,7 @@ function PracticePage() {
       }
     };
     rec.onend = () => {
+      recordVoiceActivity(false);
       setListening(false);
       setInterim("");
       if (wantListeningRef.current && recogRef.current === rec) {
@@ -511,7 +612,13 @@ function PracticePage() {
       setListening(false);
       setMicError("Could not start the microphone. Please try again.");
     }
-  }, [advanceWithTranscript, selfHostedConfigured, startSelfHostedSpeech, speechLanguage]);
+  }, [
+    advanceWithTranscript,
+    recordVoiceActivity,
+    selfHostedConfigured,
+    startSelfHostedSpeech,
+    speechLanguage,
+  ]);
 
   useEffect(() => () => stopRecognition(), [stopRecognition]);
 
@@ -525,6 +632,18 @@ function PracticePage() {
     setSpokenCount(0);
     setFillerCount(0);
     selfHostedTranscriptRef.current = [];
+    objectionActiveRef.current = false;
+    responseModeRef.current = false;
+    objectionIndexRef.current = 0;
+    roleplayResponseRef.current = "";
+    spokenTranscriptRef.current = "";
+    talkSecondsRef.current = 0;
+    voiceSegmentStartRef.current = null;
+    setActiveObjection(null);
+    setRoleplayResponse("");
+    setRoleplayResults([]);
+    setSpokenTranscript("");
+    setTalkSeconds(0);
     setElapsed(0);
     setInterim("");
     startTimeRef.current = null;
@@ -536,6 +655,10 @@ function PracticePage() {
 
   const reset = () => {
     stopRecognition();
+    window.speechSynthesis?.cancel();
+    objectionActiveRef.current = false;
+    responseModeRef.current = false;
+    setActiveObjection(null);
     setPhase("input");
     setText("");
     setSelectedSample("");
@@ -546,7 +669,7 @@ function PracticePage() {
   };
 
   const advanceManually = useCallback(() => {
-    if (phase !== "reading") return;
+    if (phase !== "reading" || objectionActiveRef.current) return;
     if (!startTimeRef.current) startTimeRef.current = Date.now();
     const next = Math.min(cursorRef.current + 1, normalized.length);
     cursorRef.current = next;
@@ -555,8 +678,9 @@ function PracticePage() {
     if (next >= normalized.length && normalized.length > 0) {
       stopRecognition();
       setPhase("done");
+      if (practiceMode === "telemarketing") setControlsVisible(true);
     }
-  }, [phase, normalized.length, stopRecognition]);
+  }, [phase, normalized.length, practiceMode, stopRecognition]);
 
   const stepBackward = useCallback(() => {
     if (phase !== "reading") return;
@@ -590,6 +714,18 @@ function PracticePage() {
 
   const restartSameText = () => {
     stopRecognition();
+    objectionActiveRef.current = false;
+    responseModeRef.current = false;
+    objectionIndexRef.current = 0;
+    roleplayResponseRef.current = "";
+    spokenTranscriptRef.current = "";
+    talkSecondsRef.current = 0;
+    voiceSegmentStartRef.current = null;
+    setActiveObjection(null);
+    setRoleplayResponse("");
+    setRoleplayResults([]);
+    setSpokenTranscript("");
+    setTalkSeconds(0);
     cursorRef.current = 0;
     setCurrentIdx(0);
     setSpokenCount(0);
@@ -603,7 +739,57 @@ function PracticePage() {
     startRecognition();
   };
 
+  const startRoleplayResponse = () => {
+    if (!activeObjection) return;
+    responseModeRef.current = true;
+    roleplayResponseRef.current = "";
+    setRoleplayResponse("");
+    setRoleplayListening(true);
+    startRecognition();
+  };
+
+  const continueAfterObjection = () => {
+    if (!activeObjection) return;
+    stopRecognition();
+    const response = roleplayResponseRef.current;
+    setRoleplayResults((results) => [
+      ...results,
+      { objection: activeObjection.prompt, handled: scoreObjectionResponse(response) },
+    ]);
+    objectionActiveRef.current = false;
+    responseModeRef.current = false;
+    setActiveObjection(null);
+    if (cursorRef.current >= normalizedWordsRef.current.length) {
+      setPhase("done");
+      setControlsVisible(true);
+    } else {
+      startRecognition();
+    }
+  };
+
+  const setMode = (mode: PracticeMode) => {
+    if (mode === practiceMode) return;
+    if (mode === "telemarketing") {
+      speechLanguageBeforeTelemarketingRef.current = speechLanguage;
+      setSpeechLanguage("en-US");
+    } else {
+      setSpeechLanguage(speechLanguageBeforeTelemarketingRef.current);
+    }
+    setPracticeMode(mode);
+    setSelectedSample("");
+    setSelectedTelemarketingScript("");
+  };
+
   const wpm = elapsed > 5 ? Math.round((spokenCount / elapsed) * 60) : 0;
+  const pauseSeconds = Math.max(0, elapsed - talkSeconds);
+  const confidenceScore = Math.max(
+    0,
+    Math.min(
+      100,
+      100 - fillerCount * 5 - (wpm > 165 ? 20 : wpm > 0 && wpm < 90 ? 10 : 0) -
+        roleplayResults.filter((result) => !result.handled).length * 8,
+    ),
+  );
   const progress = words.length ? Math.round((spokenCount / words.length) * 100) : 0;
   const paceProgress = Math.min(100, Math.round((wpm / 180) * 100));
   const presentationStyle = {
@@ -698,10 +884,16 @@ function PracticePage() {
           <div className="practice-intro">
             <p className="practice-kicker">SPEAKING PRACTICE</p>
             <h1>
-              Give every word a <span className="practice-intro-accent">voice</span>
+              {practiceMode === "telemarketing" ? (
+                <>Practice your next <span className="practice-intro-accent">call</span></>
+              ) : (
+                <>Give every word a <span className="practice-intro-accent">voice</span></>
+              )}
             </h1>
             <p>
-              Bring a passage to the page. Read it aloud and follow each word as it comes to life.
+              {practiceMode === "telemarketing"
+                ? "Rehearse a call script, handle common objections, and make a clear next-step ask."
+                : "Bring a passage to the page. Read it aloud and follow each word as it comes to life."}
             </p>
           </div>
           {membershipError && (
@@ -712,10 +904,34 @@ function PracticePage() {
           )}
 
           <div className="writing-workspace">
+            <div className="practice-mode-switch" role="group" aria-label="Practice mode">
+              <button
+                type="button"
+                aria-pressed={practiceMode === "standard"}
+                className={practiceMode === "standard" ? "is-active" : ""}
+                onClick={() => setMode("standard")}
+              >
+                Speaking practice
+              </button>
+              <button
+                type="button"
+                aria-pressed={practiceMode === "telemarketing"}
+                className={practiceMode === "telemarketing" ? "is-active" : ""}
+                onClick={() => setMode("telemarketing")}
+              >
+                <PhoneCall className="h-4 w-4" /> Telemarketing
+              </button>
+            </div>
             <div className="workspace-heading">
               <div>
-                <label htmlFor="article">YOUR PASSAGE</label>
-                <p>Paste or type your own, or start with a sample.</p>
+                <label htmlFor="article">
+                  {practiceMode === "telemarketing" ? "YOUR CALL SCRIPT" : "YOUR PASSAGE"}
+                </label>
+                <p>
+                  {practiceMode === "telemarketing"
+                    ? "Choose a call script or paste your own. Scripts are in English."
+                    : "Paste or type your own, or start with a sample."}
+                </p>
               </div>
               <span className="workspace-count" aria-live="polite">
                 {text ? `${splitWords(text).length} words` : "Ready when you are"}
@@ -729,7 +945,11 @@ function PracticePage() {
                 setSelectedSample("");
                 setMicError(null);
               }}
-              placeholder="Paste an article, speech, or a few sentences here…"
+              placeholder={
+                practiceMode === "telemarketing"
+                  ? "Paste a call script or choose a ready-made script below…"
+                  : "Paste an article, speech, or a few sentences here…"
+              }
               className="writing-input"
             />
             <div className="workspace-options-main">
@@ -762,26 +982,69 @@ function PracticePage() {
               <label className="speech-language-control">
                 <span className="sr-only">Choose a sample passage</span>
                 <select
-                  aria-label="Choose a sample passage"
-                  value={selectedSample}
+                  aria-label={
+                    practiceMode === "telemarketing" ? "Choose a call script" : "Choose a sample passage"
+                  }
+                  value={practiceMode === "telemarketing" ? selectedTelemarketingScript : selectedSample}
                   onChange={(event) => {
-                    const sample = samplePassages.find((item) => item.id === event.target.value);
-                    setSelectedSample(event.target.value);
-                    if (sample) {
-                      setText(sample.text);
+                    if (practiceMode === "telemarketing") {
+                      const script = TELEMARKETING_SCRIPTS.find(
+                        (item) => item.id === event.target.value,
+                      );
+                      setSelectedTelemarketingScript(event.target.value);
+                      if (script) setText(script.text);
+                    } else {
+                      const sample = samplePassages.find((item) => item.id === event.target.value);
+                      setSelectedSample(event.target.value);
+                      if (sample) setText(sample.text);
                     }
                   }}
                   className="practice-select bg-transparent text-foreground outline-none"
                 >
-                  <option value="">Choose a sample</option>
-                  {samplePassages.map((sample) => (
-                    <option key={sample.id} value={sample.id}>
-                      {sample.title}
-                    </option>
-                  ))}
+                  <option value="">
+                    {practiceMode === "telemarketing" ? "Choose a call script" : "Choose a sample"}
+                  </option>
+                  {practiceMode === "telemarketing"
+                    ? TELEMARKETING_SCRIPTS.map((script) => (
+                        <option key={script.id} value={script.id}>
+                          {script.title} · {script.duration}
+                        </option>
+                      ))
+                    : samplePassages.map((sample) => (
+                        <option key={sample.id} value={sample.id}>
+                          {sample.title}
+                        </option>
+                      ))}
                 </select>
               </label>
             </div>
+            {practiceMode === "telemarketing" && (
+              <div className="telemarketing-mode-tools">
+                {selectedTelemarketingScript && (
+                  <p className="telemarketing-script-goal">
+                    {TELEMARKETING_SCRIPTS.find((script) => script.id === selectedTelemarketingScript)
+                      ?.goal ?? "Practice your call script."}
+                  </p>
+                )}
+                <button
+                  type="button"
+                  className={`telemarketing-roleplay-toggle ${roleplayEnabled ? "is-active" : ""}`}
+                  aria-pressed={roleplayEnabled}
+                  onClick={() => setRoleplayEnabled((enabled) => !enabled)}
+                >
+                  <PhoneCall className="h-4 w-4" />
+                  <span>
+                    <strong>Caller roleplay</strong>
+                    <small>{roleplayEnabled ? "Two voiced customer objections" : "Off"}</small>
+                  </span>
+                  <span className="telemarketing-toggle-state">{roleplayEnabled ? "ON" : "OFF"}</span>
+                </button>
+                <p className="telemarketing-roleplay-note">
+                  A built-in simulated caller uses voiced prompts. Replies are scored with simple
+                  keyword cues, not AI judgment.
+                </p>
+              </div>
+            )}
             <div className="workspace-premium-tools">
               <div className="workspace-premium-heading">
                 <span className="workspace-premium-sparkle">
@@ -924,7 +1187,8 @@ function PracticePage() {
                   disabled={splitWords(text).length < 2}
                   className="start-reading-button"
                 >
-                  <Mic className="h-4 w-4" /> Start reading
+                  <Mic className="h-4 w-4" />
+                  {practiceMode === "telemarketing" ? "Start call practice" : "Start reading"}
                 </button>
               </div>
             </div>
@@ -1118,6 +1382,35 @@ function PracticePage() {
             </>
           )}
 
+          {activeObjection && (
+            <aside className="caller-interruption" aria-live="assertive">
+              <p className="caller-interruption-label"><PhoneCall className="h-4 w-4" /> CALLER INTERRUPTION</p>
+              <p className="caller-interruption-prompt">“{activeObjection.prompt}”</p>
+              <p className="caller-interruption-hint">
+                Your script is paused at word {currentIdx}. Respond out loud, then continue from here.
+              </p>
+              {roleplayResponse && (
+                <p className="caller-response-preview" aria-live="polite">
+                  Your response: {roleplayResponse}
+                </p>
+              )}
+              <div className="caller-interruption-actions">
+                <button
+                  type="button"
+                  className="caller-response-button"
+                  onClick={startRoleplayResponse}
+                  disabled={roleplayListening}
+                >
+                  <Mic className="h-4 w-4" />
+                  {roleplayListening ? "Listening for your response" : "Respond to caller"}
+                </button>
+                <button type="button" className="caller-continue-button" onClick={continueAfterObjection}>
+                  Continue script
+                </button>
+              </div>
+            </aside>
+          )}
+
           <article aria-label="Reading passage" className="reading-passage">
             <p style={{ fontSize: `clamp(1.5rem, ${fontSize}px, 3.25rem)` }}>
               {words.map((word, i) => (
@@ -1151,6 +1444,37 @@ function PracticePage() {
                 <span>Filler words</span>
                 <strong>{fillerCount}</strong>
               </div>
+            </section>
+          )}
+          {phase === "done" && practiceMode === "telemarketing" && controlsVisible && (
+            <section className="telemarketing-feedback" aria-label="Call practice review">
+              <div className="telemarketing-feedback-heading">
+                <div>
+                  <p className="practice-kicker">CALL PRACTICE REVIEW</p>
+                  <h2>Review your delivery</h2>
+                </div>
+                <p>Practice cues from this session, not a judgment of your voice.</p>
+              </div>
+              <div className="telemarketing-feedback-grid">
+                <div><span>Talk time</span><strong>{Math.floor(talkSeconds / 60)}:{String(Math.floor(talkSeconds % 60)).padStart(2, "0")}</strong></div>
+                <div><span>Pause time</span><strong>{Math.floor(pauseSeconds / 60)}:{String(Math.floor(pauseSeconds % 60)).padStart(2, "0")}</strong></div>
+                <div><span>Speaking pace</span><strong>{wpm > 0 ? `${wpm} wpm` : "Not enough data"}</strong></div>
+                <div><span>Filler words</span><strong>{fillerCount}</strong></div>
+                <div><span>Practice confidence estimate</span><strong>{confidenceScore} / 100</strong></div>
+                <div><span>Objections handled</span><strong>{roleplayResults.filter((result) => result.handled).length} / {roleplayResults.length}</strong></div>
+                <div><span>Next-step ask</span><strong>{hasCallToAction(spokenTranscript) ? "Detected" : "Not detected"}</strong></div>
+                <div><span>Tone cue</span><strong>{wpm > 0 ? getCallTone(wpm, spokenTranscript) : "Not enough data"}</strong></div>
+              </div>
+              {roleplayResults.length > 0 && (
+                <ul className="telemarketing-objection-results">
+                  {roleplayResults.map((result, index) => (
+                    <li key={`${result.objection}-${index}`}>
+                      <span>{result.objection}</span>
+                      <strong>{result.handled ? "Acknowledged and answered" : "Try acknowledging, then offer a next step"}</strong>
+                    </li>
+                  ))}
+                </ul>
+              )}
             </section>
           )}
           {controlsVisible && (
