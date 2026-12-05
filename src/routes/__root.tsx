@@ -186,7 +186,7 @@ function SiteFooter() {
               </span>
               <span>Orator</span>
             </Link>
-            <p>Built by Corenator</p>
+            <p>By Corenator</p>
             <a href="mailto:support@corenator.com" className="site-footer-support-email">
               Support
             </a>
