@@ -172,8 +172,8 @@ function AboutPage() {
         <article className="about-story-row">
           <div className="about-story-image" aria-label="Orator telemarketing practice">
             <img
-              src="/about-practice.svg"
-              alt="A speaker practicing with delivery feedback"
+              src="/tele.jpeg"
+              alt="A caller rehearsing a telemarketing conversation with a customer objection prompt"
             />
           </div>
           <div className="about-story-copy">
