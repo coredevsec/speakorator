@@ -15,6 +15,14 @@ import appCss from "../styles.css?url";
 import legalCss from "../legal.css?url";
 import responsiveCss from "../responsive-overrides.css?url";
 
+const websiteStructuredData = {
+  "@context": "https://schema.org",
+  "@type": "WebSite",
+  name: "Orator by Corenator",
+  alternateName: "Orator AI",
+  url: "https://orator.corenator.com/",
+};
+
 function NotFoundComponent() {
   return (
     <main className="not-found-page" aria-labelledby="not-found-title">
@@ -137,6 +145,10 @@ function RootShell({ children }: { children: ReactNode }) {
     <html lang="en">
       <head>
         <HeadContent />
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(websiteStructuredData) }}
+        />
       </head>
       <body>
         {children}
