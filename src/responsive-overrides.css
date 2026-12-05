@@ -1583,6 +1583,10 @@ section.orator-community-carousel > .orator-community-card {
 }
 .about-story-row .about-story-image { order: 1; }
 .about-story-row .about-story-copy { order: 2; }
+@media (min-width: 641px) {
+  .about-story-row:nth-child(even) .about-story-image { order: 2; }
+  .about-story-row:nth-child(even) .about-story-copy { order: 1; }
+}
 .about-story-copy {
   max-width: 31rem;
 }

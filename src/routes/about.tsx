@@ -117,9 +117,12 @@ function AboutPage() {
             <p className="practice-kicker">IT STARTED WITH A FEAR</p>
             <h2>It started with a fear of public speaking</h2>
             <p>
-              Many people know what they want to say, but freeze, rush, or use too many filler words
-              when they speak out loud. Practicing alone in front of a mirror does not give real
-              feedback, so it is difficult to know what is changing.
+              Many people know what they want to say, but lose their place, rush through important
+              ideas, or lean on filler words once they begin speaking. Practicing alone in front of a
+              mirror can help with repetition, but it is difficult to notice every habit while also
+              trying to deliver the message. Orator was shaped around that everyday challenge: give
+              people a calm place to rehearse aloud, stay connected to their script, and pay closer
+              attention to how their words are landing.
             </p>
           </div>
         </article>
@@ -132,9 +135,12 @@ function AboutPage() {
             <p className="practice-kicker">THEN CAME THE PROBLEM</p>
             <h2>Practice needed a clearer next step</h2>
             <p>
-              People practiced for interviews, presentations, school, and church, but had no way to
-              know if they were improving. No coach, no scores, and no clear next step made it hard to
-              build steady confidence.
+              People prepared for interviews, presentations, school, church, and work, yet often had
+              no practical way to review a rehearsal. Without a coach beside them, it was easy to
+              wonder whether the pace was clear, whether pauses felt natural, or which parts needed
+              another run-through. That uncertainty can make preparation feel like repeating the same
+              passage without direction. Orator brings the script and useful delivery cues into one
+              practice space, helping speakers choose a manageable next improvement.
             </p>
           </div>
         </article>
@@ -147,9 +153,12 @@ function AboutPage() {
             <p className="practice-kicker">SO WE BUILT ORATOR</p>
             <h2>Practice with useful AI feedback</h2>
             <p>
-              Paste your own speech or use a practice passage, speak out loud, and get instant AI
-              feedback on pace, clarity, filler words, and pauses, plus what to fix next. Orator gives
-              each practice a clear and useful purpose.
+              Bring a speech, presentation, or sample passage into Orator and read it aloud while
+              voice-following keeps your place in view. Practice can surface delivery details such as
+              pace, clarity, filler words, and pauses, giving you something specific to notice on the
+              next attempt. Rather than asking you to perfect everything at once, Orator makes it
+              easier to repeat a section, adjust your approach, and build a steadier delivery over
+              time. The aim is useful rehearsal that still sounds like you.
             </p>
           </div>
         </article>
@@ -162,9 +171,12 @@ function AboutPage() {
             <p className="practice-kicker">WHERE WE ARE NOW</p>
             <h2>Confidence for the moments that matter</h2>
             <p>
-              Now, people use Orator to prepare for presentations, interviews, exams, sermons, and
-              everyday confidence. They can practice calmly, see what is improving, and take the next
-              word forward.
+              Orator supports people preparing for presentations, interviews, exams, sermons,
+              creative projects, and everyday conversations. Each person can bring their own words,
+              practice at a comfortable pace, and return to sections that need more attention. The
+              goal is not to make every speaker sound the same; it is to help people feel more ready
+              to express their own ideas clearly when the moment arrives. Small, repeatable sessions
+              can turn preparation into a more familiar routine.
             </p>
           </div>
         </article>
@@ -180,10 +192,13 @@ function AboutPage() {
             <p className="practice-kicker">TELEMARKETING PRACTICE</p>
             <h2>Rehearse the call, not just the pitch</h2>
             <p>
-              Telemarketing mode includes ready-made cold-call, product-pitch, and follow-up scripts.
-              An optional browser-voiced caller speaks common objections, then Orator listens to your
-              response and resumes your script after a brief pause. The caller uses prepared prompts,
-              not generative AI.
+              Telemarketing mode gives call practice its own place, with ready-made cold-call,
+              product-pitch, and follow-up scripts to help you get started. Turn on the optional
+              caller roleplay and Orator pauses at selected points to speak a prepared customer
+              objection through your browser's voice. It then listens for your response and returns
+              to the same place in the script after you pause. You can practice the opening, keep a
+              calm pace, and work on a clear next-step ask. The caller uses fixed prompts, not
+              generative AI, so each session is structured rather than open-ended.
             </p>
           </div>
         </article>
