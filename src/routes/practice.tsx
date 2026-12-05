@@ -210,12 +210,32 @@ function PracticePage() {
   const talkSecondsRef = useRef(0);
   const voiceSegmentStartRef = useRef<number | null>(null);
   const speechLanguageBeforeTelemarketingRef = useRef<SpeechLanguage | "">("");
+  const roleplaySilenceTimerRef = useRef<number | null>(null);
+  const startRoleplayResponseRef = useRef<() => void>(() => {});
+  const continueAfterObjectionRef = useRef<() => void>(() => {});
+
+  const clearRoleplaySilenceTimer = useCallback(() => {
+    if (roleplaySilenceTimerRef.current === null) return;
+    window.clearTimeout(roleplaySilenceTimerRef.current);
+    roleplaySilenceTimerRef.current = null;
+  }, []);
+
+  const scheduleRoleplayResume = useCallback(() => {
+    clearRoleplaySilenceTimer();
+    roleplaySilenceTimerRef.current = window.setTimeout(() => {
+      roleplaySilenceTimerRef.current = null;
+      if (responseModeRef.current && roleplayResponseRef.current.trim()) {
+        continueAfterObjectionRef.current();
+      }
+    }, 1600);
+  }, [clearRoleplaySilenceTimer]);
 
   practiceModeRef.current = practiceMode;
   roleplayEnabledRef.current = roleplayEnabled;
 
   const recordVoiceActivity = useCallback((active: boolean) => {
     if (active) {
+      clearRoleplaySilenceTimer();
       if (voiceSegmentStartRef.current === null) voiceSegmentStartRef.current = Date.now();
       return;
     }
@@ -223,8 +243,11 @@ function PracticePage() {
       talkSecondsRef.current += (Date.now() - voiceSegmentStartRef.current) / 1000;
       voiceSegmentStartRef.current = null;
       setTalkSeconds(talkSecondsRef.current);
+      if (responseModeRef.current && roleplayResponseRef.current.trim()) {
+        scheduleRoleplayResume();
+      }
     }
-  }, []);
+  }, [clearRoleplaySilenceTimer, scheduleRoleplayResume]);
 
   useEffect(() => {
     const client = supabase;
@@ -373,6 +396,7 @@ function PracticePage() {
   }, [currentIdx, visibleIdx]);
 
   const stopRecognition = useCallback(() => {
+    clearRoleplaySilenceTimer();
     wantListeningRef.current = false;
     if (recognitionRestartRef.current !== null) {
       window.clearTimeout(recognitionRestartRef.current);
@@ -390,13 +414,14 @@ function PracticePage() {
     setRoleplayListening(false);
     recordVoiceActivity(false);
     stopSelfHostedRef.current();
-  }, [recordVoiceActivity]);
+  }, [clearRoleplaySilenceTimer, recordVoiceActivity]);
 
   const advanceWithTranscript = useCallback(
     (transcript: string) => {
       if (responseModeRef.current) {
         roleplayResponseRef.current = `${roleplayResponseRef.current} ${transcript}`.trim();
         setRoleplayResponse(roleplayResponseRef.current);
+        if (voiceSegmentStartRef.current === null) scheduleRoleplayResume();
         return;
       }
       if (objectionActiveRef.current) return;
@@ -436,7 +461,7 @@ function PracticePage() {
         }
       }
     },
-    [stopRecognition],
+    [scheduleRoleplayResume, stopRecognition],
   );
 
   const recognitionLanguage = speechLanguage || getBrowserSpeechLanguage();
@@ -448,7 +473,9 @@ function PracticePage() {
       selfHostedTranscriptRef.current = tokens;
       const newFillers = countFillerWords(newTokens.join(" "));
       if (newFillers > 0) setFillerCount((count) => count + newFillers);
-      advanceWithTranscript(tokens.join(" "));
+      advanceWithTranscript(
+        responseModeRef.current ? newTokens.join(" ") : tokens.join(" "),
+      );
     },
     onVoiceActivity: recordVoiceActivity,
   });
@@ -480,13 +507,21 @@ function PracticePage() {
   }, [micError]);
 
   useEffect(() => {
-    if (!activeObjection || !window.speechSynthesis) return;
+    if (!activeObjection) return;
+    clearRoleplaySilenceTimer();
+    setRoleplayListening(false);
+    if (!window.speechSynthesis) {
+      startRoleplayResponseRef.current();
+      return;
+    }
     window.speechSynthesis.cancel();
     const utterance = new SpeechSynthesisUtterance(activeObjection.prompt);
     utterance.lang = recognitionLanguage;
+    utterance.onend = () => startRoleplayResponseRef.current();
+    utterance.onerror = () => startRoleplayResponseRef.current();
     window.speechSynthesis.speak(utterance);
     return () => window.speechSynthesis.cancel();
-  }, [activeObjection, recognitionLanguage]);
+  }, [activeObjection, clearRoleplaySilenceTimer, recognitionLanguage]);
 
   const startRecognition = useCallback(() => {
     if (selfHostedConfigured) {
@@ -740,32 +775,38 @@ function PracticePage() {
   };
 
   const startRoleplayResponse = () => {
-    if (!activeObjection) return;
+    if (!activeObjection || responseModeRef.current) return;
+    clearRoleplaySilenceTimer();
     responseModeRef.current = true;
+    selfHostedTranscriptRef.current = [];
     roleplayResponseRef.current = "";
     setRoleplayResponse("");
     setRoleplayListening(true);
     startRecognition();
   };
+  startRoleplayResponseRef.current = startRoleplayResponse;
 
   const continueAfterObjection = () => {
     if (!activeObjection) return;
-    stopRecognition();
+    clearRoleplaySilenceTimer();
     const response = roleplayResponseRef.current;
+    responseModeRef.current = false;
+    stopRecognition();
     setRoleplayResults((results) => [
       ...results,
       { objection: activeObjection.prompt, handled: scoreObjectionResponse(response) },
     ]);
     objectionActiveRef.current = false;
-    responseModeRef.current = false;
     setActiveObjection(null);
     if (cursorRef.current >= normalizedWordsRef.current.length) {
       setPhase("done");
       setControlsVisible(true);
     } else {
+      selfHostedTranscriptRef.current = [];
       startRecognition();
     }
   };
+  continueAfterObjectionRef.current = continueAfterObjection;
 
   const setMode = (mode: PracticeMode) => {
     if (mode === practiceMode) return;
@@ -1387,7 +1428,9 @@ function PracticePage() {
               <p className="caller-interruption-label"><PhoneCall className="h-4 w-4" /> CALLER INTERRUPTION</p>
               <p className="caller-interruption-prompt">“{activeObjection.prompt}”</p>
               <p className="caller-interruption-hint">
-                Your script is paused at word {currentIdx}. Respond out loud, then continue from here.
+                Your script is paused at word {currentIdx}. {roleplayListening
+                  ? "Speak your reply; Orator will resume after a brief pause."
+                  : "The caller is speaking. Your microphone will listen automatically after the prompt."}
               </p>
               {roleplayResponse && (
                 <p className="caller-response-preview" aria-live="polite">
@@ -1399,13 +1442,17 @@ function PracticePage() {
                   type="button"
                   className="caller-response-button"
                   onClick={startRoleplayResponse}
-                  disabled={roleplayListening}
+                  disabled={roleplayListening || responseModeRef.current}
                 >
                   <Mic className="h-4 w-4" />
-                  {roleplayListening ? "Listening for your response" : "Respond to caller"}
+                  {roleplayListening ? "Listening automatically" : "Start listening now"}
                 </button>
-                <button type="button" className="caller-continue-button" onClick={continueAfterObjection}>
-                  Continue script
+                <button
+                  type="button"
+                  className="caller-continue-button"
+                  onClick={continueAfterObjection}
+                >
+                  Resume script manually
                 </button>
               </div>
             </aside>

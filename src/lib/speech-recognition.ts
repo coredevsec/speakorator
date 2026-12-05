@@ -57,30 +57,111 @@ export function normalizeSpeechToken(token: string): string {
 }
 
 export function countFillerWords(text: string): number {
-  const tokens = text.toLowerCase().match(/[\p{L}\p{M}]+(?:['’][\p{L}\p{M}]+)*/gu) ?? [];
+  const tokens =
+    text.toLowerCase().replace(/[’‘]/gu, "'").match(/[\p{L}\p{M}]+(?:'[\p{L}\p{M}]+)*/gu) ?? [];
   const commonFillers = new Set([
+    "um",
+    "uh",
+    "erm",
+    "er",
+    "ah",
+    "eh",
+    "hmm",
+    "mm",
+    "mhm",
     "so",
     "like",
     "well",
     "basically",
     "actually",
     "literally",
+    "anyway",
+    "right",
+    "okay",
+    "honestly",
+    "frankly",
+    "obviously",
+    "essentially",
+    "perhaps",
+    "maybe",
+    "totally",
+    "seriously",
+    "apparently",
+    "supposedly",
+    "clearly",
+    "exactly",
+    "pues",
+    "este",
+    "entonces",
+    "bueno",
+    "digamos",
+    "euh",
+    "ben",
+    "genre",
+    "quoi",
+    "äh",
+    "ähm",
+    "also",
+    "halt",
+    "irgendwie",
+    "quasi",
+    "tipo",
+    "então",
+    "né",
+    "assim",
+    "bom",
   ]);
+  const fillerPhrases = [
+    ["at", "the", "end", "of", "the", "day"],
+    ["what", "i'm", "trying", "to", "say"],
+    ["what", "do", "you", "call", "it"],
+    ["how", "do", "i", "put", "it"],
+    ["how", "can", "i", "say"],
+    ["you", "know", "what", "i", "mean"],
+    ["you", "know", "what", "i'm", "saying"],
+    ["as", "a", "matter", "of", "fact"],
+    ["to", "be", "honest"],
+    ["to", "be", "fair"],
+    ["the", "thing", "is"],
+    ["i", "would", "say"],
+    ["let", "me", "see"],
+    ["let's", "see"],
+    ["more", "or", "less"],
+    ["in", "a", "way"],
+    ["en", "fait"],
+    ["du", "coup"],
+    ["en", "plan"],
+    ["a", "ver"],
+    ["so", "to", "speak"],
+    ["if", "you", "will"],
+    ["or", "something"],
+    ["or", "whatever"],
+    ["and", "stuff"],
+    ["and", "things"],
+    ["you", "know"],
+    ["i", "mean"],
+    ["i", "guess"],
+    ["i", "think"],
+    ["i", "suppose"],
+    ["kind", "of"],
+    ["sort", "of"],
+    ["you", "see"],
+    ["o", "sea"],
+    ["c'est", "que"],
+  ].sort((left, right) => right.length - left.length);
   let count = 0;
 
   for (let index = 0; index < tokens.length; index += 1) {
     const token = tokens[index];
-    const nextToken = tokens[index + 1];
-    if (
-      (token === "you" && nextToken === "know") ||
-      (token === "i" && nextToken === "mean") ||
-      ((token === "kind" || token === "sort") && nextToken === "of")
-    ) {
+    const matchedPhrase = fillerPhrases.find((phrase) =>
+      phrase.every((phraseToken, offset) => tokens[index + offset] === phraseToken),
+    );
+    if (matchedPhrase) {
       count += 1;
-      index += 1;
+      index += matchedPhrase.length - 1;
     } else if (
       commonFillers.has(token) ||
-      /^(?:u+m+|u+h+m*|h+m+|hu+m+|m+m+|e+r+m?|a+h+|e+h+)$/u.test(token)
+      /^(?:u+m+|u+h+m*|h+m+|hu+m+|m+m+|e+r+m?|a+h+|e+h+|a+|o+h+|o+o+p+s+)$/u.test(token)
     ) {
       count += 1;
     }
