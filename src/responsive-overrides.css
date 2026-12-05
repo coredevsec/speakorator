@@ -1198,6 +1198,11 @@
 .orator-pricing-grid {
   margin-top: 1.5rem;
 }
+@media (min-width: 641px) {
+  .telemarketing-card-section > .landing-feature-grid > :last-child {
+    grid-column: 2;
+  }
+}
 .orator-community-carousel {
   width: 100%;
 }

@@ -249,7 +249,7 @@ function LandingPage() {
         </Link>
       </div>
 
-      <section className="landing-built-everyone">
+      <section className="landing-built-everyone telemarketing-card-section">
         <div className="landing-built-everyone-heading orator-centered-section-heading">
           <p className="practice-kicker">BUILT FOR EVERYONE</p>
           <h2>Speak clearly in any situation</h2>
@@ -290,7 +290,7 @@ function LandingPage() {
         </div>
       </section>
 
-      <section className="landing-built-everyone">
+      <section className="landing-built-everyone telemarketing-card-section">
         <div className="landing-built-everyone-heading orator-centered-section-heading">
           <p className="practice-kicker">FEATURES</p>
           <h2>Why Orator?</h2>
