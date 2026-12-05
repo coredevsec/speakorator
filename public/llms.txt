@@ -1,6 +1,12 @@
 # Orator
 
-> Orator is a web-based public-speaking practice app and voice-following teleprompter built by Corenator. It helps people rehearse aloud, follow their text word by word, and improve delivery with clear feedback.
+> Orator by Corenator is a web-based public-speaking practice app and voice-following teleprompter. It helps people rehearse aloud, follow their text word by word, and improve delivery with clear feedback. Orator is a Corenator product; Corenator builds technology, entertainment, and stories that connect people, brands, and culture.
+
+## Company and Product
+
+- Company: Corenator, at https://www.corenator.com/.
+- Product page: Orator by Corenator, at https://www.corenator.com/orator.
+- The Orator web app is hosted at https://orator.corenator.com/.
 
 ## About
 
@@ -26,7 +32,8 @@ The pricing page lists Orator Plus subscriptions at $2.99 per week, $5.99 per mo
 - [Voice Typing](https://orator.corenator.com/voice-typing): Dictate text into the app.
 - [Pricing](https://orator.corenator.com/pricing): Current subscription options and prices.
 - [Membership](https://orator.corenator.com/billing): Orator Plus membership details.
-- [About](https://orator.corenator.com/about): Orator's purpose and its builder, Corenator.
+- [About Orator](https://orator.corenator.com/about): Orator's purpose and product story.
+- [Orator by Corenator](https://www.corenator.com/orator): Official product page on the Corenator website.
 - [Support](https://orator.corenator.com/support): Help with Orator.
 - [FAQs](https://orator.corenator.com/faqs): Common product questions.
 - [Privacy Policy](https://orator.corenator.com/privacy-policy): Privacy information.

@@ -17,23 +17,28 @@ import responsiveCss from "../responsive-overrides.css?url";
 
 function NotFoundComponent() {
   return (
-    <div className="flex min-h-screen items-center justify-center bg-background px-4">
-      <div className="max-w-md text-center">
-        <h1 className="text-7xl font-bold text-foreground">404</h1>
-        <h2 className="mt-4 text-xl font-semibold text-foreground">Page not found</h2>
-        <p className="mt-2 text-sm text-muted-foreground">
-          The page you're looking for doesn't exist or has been moved.
-        </p>
-        <div className="mt-6">
-          <Link
-            to="/"
-            className="inline-flex items-center justify-center rounded-md bg-primary px-4 py-2 text-sm font-medium text-primary-foreground transition-colors hover:bg-primary/90"
-          >
-            Go home
-          </Link>
+    <main className="not-found-page" aria-labelledby="not-found-title">
+      <div className="not-found-inner">
+        <Link to="/" className="not-found-brand" aria-label="Orator by Corenator home">
+          <img src="/orator-mark.svg" alt="" />
+          <span>Orator <small>by Corenator</small></span>
+        </Link>
+        <div className="not-found-copy">
+          <p className="not-found-kicker">A PAUSE IN THE REHEARSAL</p>
+          <p className="not-found-code" aria-hidden="true">404</p>
+          <h1 id="not-found-title">This page missed its cue.</h1>
+          <p className="not-found-description">
+            The page may have moved, or the address may be off. Let’s get you back to your next
+            great delivery.
+          </p>
+          <div className="not-found-actions">
+            <Link to="/" className="not-found-primary">Back to Orator</Link>
+            <Link to="/support" className="not-found-secondary">Visit support</Link>
+          </div>
         </div>
+        <p className="not-found-footer">SPEAK CLEARLY. BE HEARD.</p>
       </div>
-    </div>
+    </main>
   );
 }
 
@@ -171,7 +176,7 @@ function SiteFooter() {
             </Link>
             <p>Orator is built by Corenator</p>
             <a href="mailto:support@corenator.com" className="site-footer-support-email">
-              support@corenator.com
+              Support
             </a>
           </div>
 

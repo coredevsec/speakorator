@@ -46,23 +46,25 @@ const homeStructuredData = {
   "@graph": [
     {
       "@type": "Organization",
-      "@id": "https://orator.corenator.com/#organization",
+      "@id": "https://www.corenator.com/#organization",
       name: "Corenator",
-      url: "https://orator.corenator.com/",
+      url: "https://www.corenator.com/",
       email: "support@corenator.com",
-      description: "The organization that builds Orator.",
+      description:
+        "A company building technology, entertainment, and stories that connect people, brands, and culture.",
     },
     {
       "@type": "SoftwareApplication",
-      "@id": "https://orator.corenator.com/#orator",
-      name: "Orator",
+      "@id": "https://www.corenator.com/orator#software",
+      name: "Orator by Corenator",
       applicationCategory: "BusinessApplication",
       operatingSystem: "Web",
       description:
         "AI public-speaking practice app and voice-following teleprompter with feedback on pace, clarity, filler words, and pauses.",
-      url: "https://orator.corenator.com/",
-      creator: { "@id": "https://orator.corenator.com/#organization" },
-      publisher: { "@id": "https://orator.corenator.com/#organization" },
+      url: "https://www.corenator.com/orator",
+      sameAs: ["https://orator.corenator.com/"],
+      creator: { "@id": "https://www.corenator.com/#organization" },
+      publisher: { "@id": "https://www.corenator.com/#organization" },
       offers: {
         "@type": "Offer",
         priceCurrency: "USD",

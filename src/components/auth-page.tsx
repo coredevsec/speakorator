@@ -152,7 +152,9 @@ export function AuthPage({ mode }: AuthPageProps) {
   const [message, setMessage] = useState("");
   const [error, setError] = useState("");
   const [loading, setLoading] = useState(false);
+  const [resetLoading, setResetLoading] = useState(false);
   const [googleLoading, setGoogleLoading] = useState(false);
+  const [recoveryMode, setRecoveryMode] = useState(false);
   const [showPassword, setShowPassword] = useState(false);
   const [showConfirmPassword, setShowConfirmPassword] = useState(false);
   const [sessionEmail, setSessionEmail] = useState<string | null>(null);
@@ -171,11 +173,14 @@ export function AuthPage({ mode }: AuthPageProps) {
   const showRegion = isSignUp && hasName && hasSurname && hasCountry;
   const showOccupation = isSignUp && hasName && hasSurname && hasCountry && hasRegion;
   const showPhone = isSignUp && hasName && hasSurname && hasCountry && hasRegion && hasOccupation;
-  const showEmail = !isSignUp || (showPhone && hasPhone);
-  const showPasswordField = showEmail && hasEmail;
-  const showConfirmPasswordField = isSignUp && showPasswordField && hasPassword;
+  const showEmail = !recoveryMode && (!isSignUp || (showPhone && hasPhone));
+  const showPasswordField = recoveryMode || (showEmail && hasEmail);
+  const showConfirmPasswordField = (isSignUp || recoveryMode) && showPasswordField && hasPassword;
 
   useEffect(() => {
+    if (new URLSearchParams(window.location.search).get("recovery") === "1") {
+      setRecoveryMode(true);
+    }
     if (!supabase) return;
     let active = true;
     void supabase.auth.getSession().then(({ data, error: sessionError }) => {
@@ -185,7 +190,8 @@ export function AuthPage({ mode }: AuthPageProps) {
     });
     const {
       data: { subscription },
-    } = supabase.auth.onAuthStateChange((_event, session) => {
+    } = supabase.auth.onAuthStateChange((event, session) => {
+      if (event === "PASSWORD_RECOVERY") setRecoveryMode(true);
       setSessionEmail(session?.user.email ?? null);
     });
     return () => {
@@ -196,7 +202,7 @@ export function AuthPage({ mode }: AuthPageProps) {
 
   async function handleSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
-    if (isSignUp && password !== confirmPassword) {
+    if ((isSignUp || recoveryMode) && password !== confirmPassword) {
       setError("Passwords do not match.");
       return;
     }
@@ -211,7 +217,14 @@ export function AuthPage({ mode }: AuthPageProps) {
     setMessage("");
 
     try {
-      if (isSignUp) {
+      if (recoveryMode) {
+        const { error: updateError } = await supabase.auth.updateUser({ password });
+        if (updateError) throw updateError;
+        setRecoveryMode(false);
+        setPassword("");
+        setConfirmPassword("");
+        setMessage("Your password has been updated. You can continue to Orator.");
+      } else if (isSignUp) {
         const { data, error: signUpError } = await supabase.auth.signUp({
           email,
           password,
@@ -244,6 +257,35 @@ export function AuthPage({ mode }: AuthPageProps) {
       setError(cause instanceof Error ? cause.message : "Authentication failed. Please try again.");
     } finally {
       setLoading(false);
+    }
+  }
+
+  async function handleForgotPassword() {
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email.trim())) {
+      setError("Enter your email address above, then try again.");
+      setMessage("");
+      return;
+    }
+    if (!supabase) {
+      setError(
+        "Supabase is not connected. Create a .env file from .env.example, add your project URL and public key, then restart the app.",
+      );
+      return;
+    }
+
+    setResetLoading(true);
+    setError("");
+    setMessage("");
+    try {
+      const { error: resetError } = await supabase.auth.resetPasswordForEmail(email.trim(), {
+        redirectTo: `${window.location.origin}/sign-in?recovery=1`,
+      });
+      if (resetError) throw resetError;
+      setMessage("If an account exists for that email, a password reset link is on its way.");
+    } catch (cause) {
+      setError(cause instanceof Error ? cause.message : "Unable to send a reset link. Try again.");
+    } finally {
+      setResetLoading(false);
     }
   }
 
@@ -284,16 +326,20 @@ export function AuthPage({ mode }: AuthPageProps) {
       <section className="auth-content">
         <div className="auth-heading">
           <p className="practice-kicker">SPEAKING PRACTICE</p>
-          <h1>{isSignUp ? "Create your account" : "Welcome back"}</h1>
+          <h1>
+            {recoveryMode ? "Choose a new password" : isSignUp ? "Create your account" : "Welcome back"}
+          </h1>
           <p>
-            {isSignUp
+            {recoveryMode
+              ? "Choose a new password for your Orator account."
+              : isSignUp
               ? "Create an account and make room for regular practice."
               : "Sign in to continue your speaking practice."}
           </p>
         </div>
 
         <div className="auth-panel">
-          {sessionEmail ? (
+          {sessionEmail && !recoveryMode ? (
             <div className="auth-session-card" role="status">
               <div className="auth-session-avatar">{sessionEmail.slice(0, 1).toUpperCase()}</div>
               <p className="auth-session-label">YOU ARE SIGNED IN</p>
@@ -310,7 +356,7 @@ export function AuthPage({ mode }: AuthPageProps) {
             </div>
           ) : (
             <>
-              <button
+              {!recoveryMode && <button
                 type="button"
                 className="google-auth-button"
                 onClick={handleGoogleAuth}
@@ -335,10 +381,10 @@ export function AuthPage({ mode }: AuthPageProps) {
                   />
                 </svg>
                 {googleLoading ? "Connecting to Google" : "Continue with Google"}
-              </button>
-              <div className="auth-divider" aria-hidden="true">
+              </button>}
+              {!recoveryMode && <div className="auth-divider" aria-hidden="true">
                 <span>or use email</span>
-              </div>
+              </div>}
               <form className="auth-form" onSubmit={handleSubmit}>
                 {isSignUp && (
                   <div className="auth-name-fields">
@@ -506,12 +552,14 @@ export function AuthPage({ mode }: AuthPageProps) {
                 )}
                 {showPasswordField && (
                   <div className="auth-field-step">
-                    <label htmlFor="auth-password">Password</label>
+                    <label htmlFor="auth-password">
+                      {recoveryMode ? "New password" : "Password"}
+                    </label>
                     <div className="password-field">
                       <input
                         id="auth-password"
                         type={showPassword ? "text" : "password"}
-                        autoComplete={isSignUp ? "new-password" : "current-password"}
+                        autoComplete={isSignUp || recoveryMode ? "new-password" : "current-password"}
                         minLength={8}
                         required
                         value={password}
@@ -535,12 +583,24 @@ export function AuthPage({ mode }: AuthPageProps) {
                         )}
                       </button>
                     </div>
+                    {!isSignUp && !recoveryMode && (
+                      <button
+                        type="button"
+                        className="auth-forgot-password"
+                        onClick={handleForgotPassword}
+                        disabled={resetLoading}
+                      >
+                        {resetLoading ? "Sending reset link..." : "Forgot password?"}
+                      </button>
+                    )}
                   </div>
                 )}
                 {showConfirmPasswordField && (
                   <>
                     <div className="auth-field-step">
-                      <label htmlFor="auth-confirm-password">Confirm password</label>
+                      <label htmlFor="auth-confirm-password">
+                        {recoveryMode ? "Confirm new password" : "Confirm password"}
+                      </label>
                       <div className="password-field">
                         <input
                           id="auth-confirm-password"
@@ -590,17 +650,24 @@ export function AuthPage({ mode }: AuthPageProps) {
                     {message}
                   </p>
                 )}
-                {(!isSignUp && showPasswordField) || (isSignUp && showConfirmPasswordField) ? (
+                {(!isSignUp && !recoveryMode && showPasswordField) ||
+                ((isSignUp || recoveryMode) && showConfirmPasswordField) ? (
                   <button type="submit" className="auth-submit" disabled={loading}>
                     {loading && <LoaderCircle className="h-4 w-4 animate-spin" />}
-                    {loading ? "Please wait" : isSignUp ? "Create account" : "Sign in"}
+                    {loading
+                      ? "Please wait"
+                      : recoveryMode
+                        ? "Update password"
+                        : isSignUp
+                          ? "Create account"
+                          : "Sign in"}
                   </button>
                 ) : null}
               </form>
             </>
           )}
 
-          {!sessionEmail && (
+          {!sessionEmail && !recoveryMode && (
             <p className="auth-switch">
               {isSignUp ? "Already have an account?" : "New to Orator?"}{" "}
               <Link to={isSignUp ? "/sign-in" : "/sign-up"}>
