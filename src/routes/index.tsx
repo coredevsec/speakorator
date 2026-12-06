@@ -49,6 +49,7 @@ const homeStructuredData = {
       "@id": "https://www.corenator.com/#organization",
       name: "Corenator",
       url: "https://www.corenator.com/",
+      logo: "https://orator.corenator.com/orator-mark.svg",
       email: "support@corenator.com",
       description:
         "A company building technology, entertainment, and stories that connect people, brands, and culture.",
