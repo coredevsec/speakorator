@@ -203,7 +203,7 @@ function SettingsPage() {
             title="Go back"
             onClick={() => {
               if (window.history.length > 1) window.history.back();
-              else void navigate({ to: "/practice" });
+              else void navigate({ to: "/practice", search: { tab: "speaking" } });
             }}
           >
             <ArrowLeft className="h-5 w-5" />

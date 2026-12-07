@@ -263,7 +263,12 @@ function BillingPage() {
                 <p className="billing-plan-includes">
                   <Check className="h-4 w-4" /> Status: {activeSubscription.status}
                 </p>
-                <Link to="/practice" className="billing-action" type="button">
+                <Link
+                  to="/practice"
+                  search={{ tab: "speaking" }}
+                  className="billing-action"
+                  type="button"
+                >
                   Continue to practice
                   <ArrowRight className="h-4 w-4" />
                 </Link>

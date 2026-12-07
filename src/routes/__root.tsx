@@ -200,7 +200,7 @@ function SiteFooter() {
           <nav className="site-footer-columns" aria-label="Footer navigation">
             <div>
               <strong>Products</strong>
-              <Link to="/practice">Practice Session</Link>
+              <Link to="/practice" search={{ tab: "speaking" }}>Practice Session</Link>
               <Link to="/saved-practices">Library</Link>
               <Link to="/voice-typing">Voice Typing</Link>
             </div>

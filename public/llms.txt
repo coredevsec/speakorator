@@ -30,7 +30,8 @@ The pricing page lists Orator Plus subscriptions at $2.99 per week, $5.99 per mo
 ## Key Pages
 
 - [Home](https://orator.corenator.com/): Product overview and practice information.
-- [Practice](https://orator.corenator.com/practice): Read aloud with voice following and delivery feedback.
+- [Speaking Practice](https://orator.corenator.com/practice?tab=speaking): Read aloud with voice following and delivery feedback.
+- [Telemarketing Practice](https://orator.corenator.com/telemarketing): Learn about Orator's cold-call, product-pitch, and follow-up practice with prepared browser-voiced caller objections. An account is required to start a session.
 - [Voice Typing](https://orator.corenator.com/voice-typing): Dictate text into the app.
 - [Pricing](https://orator.corenator.com/pricing): Current subscription options and prices.
 - [Membership](https://orator.corenator.com/billing): Orator Plus membership details.

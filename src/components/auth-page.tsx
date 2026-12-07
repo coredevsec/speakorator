@@ -246,12 +246,12 @@ export function AuthPage({ mode }: AuthPageProps) {
             ? "Your account is ready. You are signed in."
             : "Check your inbox for a confirmation link to finish creating your account.",
         );
-        if (data.session) void navigate({ to: "/practice" });
+        if (data.session) void navigate({ to: "/practice", search: { tab: "speaking" } });
       } else {
         const { error: signInError } = await supabase.auth.signInWithPassword({ email, password });
         if (signInError) throw signInError;
         setMessage("You are signed in.");
-        void navigate({ to: "/practice" });
+        void navigate({ to: "/practice", search: { tab: "speaking" } });
       }
     } catch (cause) {
       setError(cause instanceof Error ? cause.message : "Authentication failed. Please try again.");
@@ -310,7 +310,7 @@ export function AuthPage({ mode }: AuthPageProps) {
     const { error: googleError } = await supabase.auth.signInWithOAuth({
       provider: "google",
       options: {
-        redirectTo: `${window.location.origin}/practice`,
+        redirectTo: `${window.location.origin}/practice?tab=speaking`,
       },
     });
     if (googleError) {

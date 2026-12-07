@@ -94,7 +94,7 @@ function SavedPracticesPage() {
     } else {
       window.sessionStorage.removeItem(PRACTICE_DRAFT_LANGUAGE_KEY);
     }
-    void navigate({ to: "/practice" });
+    void navigate({ to: "/practice", search: { tab: "speaking" } });
   }
 
   if (checking) return <main className="auth-page flex min-h-screen items-center justify-center" />;

@@ -835,7 +835,11 @@ export function PracticePage({ initialMode = "standard" }: { initialMode?: Pract
   const setMode = (mode: PracticeMode) => {
     if (mode === practiceMode) return;
     if (speechLanguage) saveSpeechLanguage(speechLanguage);
-    void navigate({ to: mode === "telemarketing" ? "/telemarketing" : "/practice" });
+    if (mode === "telemarketing") {
+      void navigate({ to: "/telemarketing" });
+    } else {
+      void navigate({ to: "/practice", search: { tab: "speaking" } });
+    }
   };
 
   const wpm = elapsed > 5 ? Math.round((spokenCount / elapsed) * 60) : 0;

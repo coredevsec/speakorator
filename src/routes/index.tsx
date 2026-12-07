@@ -188,7 +188,7 @@ function LandingPage() {
 
     void supabase.auth.getSession().then(({ data }) => {
       if (!active || !data.session) return;
-      void navigate({ to: "/practice", replace: true });
+      void navigate({ to: "/practice", search: { tab: "speaking" }, replace: true });
     });
 
     return () => {
@@ -286,6 +286,12 @@ function LandingPage() {
               Rehearse cold-call openers, product pitches, and follow-ups, then practice responding
               to common caller objections.
             </p>
+            <Link
+              to="/telemarketing"
+              className="mt-4 inline-flex text-sm font-semibold text-sky-300 underline underline-offset-4 hover:text-sky-200"
+            >
+              Explore Telemarketing practice
+            </Link>
           </article>
         </div>
       </section>

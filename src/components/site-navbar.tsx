@@ -13,7 +13,7 @@ export function SiteNavbar({
   landingMenu = false,
 }: {
   brandText?: string;
-  brandTo?: "/" | "/practice";
+  brandTo?: "/" | "/practice" | "/telemarketing";
   showMenu?: boolean;
   children?: ReactNode;
   landingMenu?: boolean;
@@ -58,12 +58,21 @@ export function SiteNavbar({
 
   return (
     <header className="site-navbar">
-      <Link to={brandTo} className="site-navbar-brand">
-        <span className="brand-mark-frame">
-          <img src="/orator-mark.svg" alt="" className="brand-mark-image" />
-        </span>
-        <span>{brandText}</span>
-      </Link>
+      {brandTo === "/practice" ? (
+        <Link to="/practice" search={{ tab: "speaking" }} className="site-navbar-brand">
+          <span className="brand-mark-frame">
+            <img src="/orator-mark.svg" alt="" className="brand-mark-image" />
+          </span>
+          <span>{brandText}</span>
+        </Link>
+      ) : (
+        <Link to={brandTo} className="site-navbar-brand">
+          <span className="brand-mark-frame">
+            <img src="/orator-mark.svg" alt="" className="brand-mark-image" />
+          </span>
+          <span>{brandText}</span>
+        </Link>
+      )}
       <div className="site-navbar-actions">
         {landingMenu ? (
           <>
@@ -124,7 +133,11 @@ export function SiteNavbar({
             </button>
             {menuOpen && (
               <nav className="account-menu" aria-label="Site navigation">
-                <Link to="/practice" onClick={() => setMenuOpen(false)}>
+                <Link
+                  to="/practice"
+                  search={{ tab: "speaking" }}
+                  onClick={() => setMenuOpen(false)}
+                >
                   <Mic className="h-4 w-4" /> Practice
                 </Link>
                 <Link to="/voice-typing" onClick={() => setMenuOpen(false)}>

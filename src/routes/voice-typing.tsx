@@ -486,6 +486,7 @@ function VoiceTypingPage() {
           </button>
           <Link
             to="/practice"
+            search={{ tab: "speaking" }}
             className="settings-billing-link"
             onClick={() => {
               if (userId) saveVoiceTypingPreference(userId, false);
