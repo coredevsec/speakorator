@@ -1264,33 +1264,19 @@ export function PracticePage({ initialMode = "standard" }: { initialMode?: Pract
           </div>
 
           <section className="practice-seo-content" aria-labelledby="practice-seo-heading">
-            <div className="practice-seo-heading">
-              <p className="practice-kicker">PRACTICE MODES</p>
-              <h2 id="practice-seo-heading">Speaking and telemarketing practice with Orator</h2>
-            </div>
-            <div className="practice-seo-grid">
-              <article className="practice-mode-explainer practice-mode-speaking">
-                <span className="practice-mode-label">01 / SPEAKING</span>
-                <h3>Speaking practice</h3>
-                <p>
-                  Use Speaking practice to rehearse a speech, presentation, or passage with a
-                  voice-following teleprompter. Orator keeps your place as you read aloud and helps
-                  you review speaking pace, pauses, and filler words so you can focus on one
-                  improvement at a time.
-                </p>
-              </article>
-              <article className="practice-mode-explainer practice-mode-telemarketing">
-                <span className="practice-mode-label">02 / TELEMARKETING</span>
-                <h3>Telemarketing practice</h3>
-                <p>
-                  Choose Telemarketing to rehearse a cold-call opener, product pitch, or follow-up
-                  script. Optional caller roleplay speaks prepared customer objections, listens for
-                  your reply, and resumes the script after a brief pause. The caller uses fixed
-                  browser-voiced prompts; response cues are heuristic, not generative AI or a
-                  judgment of a real customer.
-                </p>
-              </article>
-            </div>
+            <article className="practice-mode-explainer">
+              <span className="practice-mode-label">
+                {practiceMode === "telemarketing" ? "TELEMARKETING" : "SPEAKING"}
+              </span>
+              <h2 id="practice-seo-heading">
+                {practiceMode === "telemarketing" ? "Telemarketing practice" : "Speaking practice"}
+              </h2>
+              <p>
+                {practiceMode === "telemarketing"
+                  ? "Choose Telemarketing to rehearse a cold-call opener, product pitch, or follow-up script. Optional caller roleplay speaks prepared customer objections, listens for your reply, and resumes the script after a brief pause. The caller uses fixed browser-voiced prompts; response cues are heuristic, not generative AI or a judgment of a real customer."
+                  : "Use Speaking practice to rehearse a speech, presentation, or passage with a voice-following teleprompter. Orator keeps your place as you read aloud and helps you review speaking pace, pauses, and filler words so you can focus on one improvement at a time."}
+              </p>
+            </article>
           </section>
 
           <div className="mt-10 grid gap-4 sm:grid-cols-3">
