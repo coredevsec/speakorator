@@ -1271,6 +1271,7 @@ export function PracticePage({ initialMode = "standard" }: { initialMode?: Pract
             <div className="practice-seo-grid">
               <article className="practice-mode-explainer practice-mode-speaking">
                 <span className="practice-mode-label">01 / SPEAKING</span>
+                <h3>Speaking practice</h3>
                 <p>
                   Use Speaking practice to rehearse a speech, presentation, or passage with a
                   voice-following teleprompter. Orator keeps your place as you read aloud and helps
@@ -1280,6 +1281,7 @@ export function PracticePage({ initialMode = "standard" }: { initialMode?: Pract
               </article>
               <article className="practice-mode-explainer practice-mode-telemarketing">
                 <span className="practice-mode-label">02 / TELEMARKETING</span>
+                <h3>Telemarketing practice</h3>
                 <p>
                   Choose Telemarketing to rehearse a cold-call opener, product pitch, or follow-up
                   script. Optional caller roleplay speaks prepared customer objections, listens for
