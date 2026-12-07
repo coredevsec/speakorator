@@ -1103,15 +1103,10 @@ export function PracticePage({ initialMode = "standard" }: { initialMode?: Pract
                   </span>
                   <span className="telemarketing-roleplay-copy">
                     <strong>Caller roleplay</strong>
-                    <small>{roleplayEnabled ? "Automatic customer turns" : "Practice your script solo"}</small>
+                    <small>
+                      {roleplayEnabled ? "Automatic customer turns" : "Practice your script solo"}
+                    </small>
                   </span>
-                  <span
-                    className={`telemarketing-roleplay-switch ${roleplayEnabled ? "is-on" : ""}`}
-                    aria-hidden="true"
-                  >
-                    <span />
-                  </span>
-                  <span className="sr-only">{roleplayEnabled ? "On" : "Off"}</span>
                 </button>
                 <p className="telemarketing-roleplay-note">
                   A built-in simulated caller uses voiced prompts. Replies are scored with simple
@@ -1148,12 +1143,9 @@ export function PracticePage({ initialMode = "standard" }: { initialMode?: Pract
                       <strong>Save passage</strong>
                       <small>
                         {savePassageOnStart
-                          ? "On. Save it when you start reading"
-                          : "Off. Keep it in your library for later"}
+                          ? "Saved when practice starts"
+                          : "Keep this passage in your library"}
                       </small>
-                    </span>
-                    <span className="premium-toggle-state">
-                      {savePassageOnStart ? "ON" : "OFF"}
                     </span>
                   </button>
                 ) : (
@@ -1188,11 +1180,10 @@ export function PracticePage({ initialMode = "standard" }: { initialMode?: Pract
                       <strong>Voice typing</strong>
                       <small>
                         {voiceTypingEnabled
-                          ? "On. Open separate dictation page"
+                          ? "Open the separate dictation page"
                           : "Open a blank dictation page"}
                       </small>
                     </span>
-                    <span className="premium-toggle-state">OPEN</span>
                   </button>
                 ) : (
                   <button
@@ -1224,12 +1215,9 @@ export function PracticePage({ initialMode = "standard" }: { initialMode?: Pract
                       <strong>Sentence focus</strong>
                       <small>
                         {oneSentenceAtATime
-                          ? "On. Show one sentence at a time"
-                          : "Off. Focus on one thought at a time"}
+                          ? "Showing one sentence at a time"
+                          : "Focus on one complete thought at a time"}
                       </small>
-                    </span>
-                    <span className="premium-toggle-state">
-                      {oneSentenceAtATime ? "ON" : "OFF"}
                     </span>
                   </button>
                 ) : (
@@ -1276,20 +1264,31 @@ export function PracticePage({ initialMode = "standard" }: { initialMode?: Pract
           </div>
 
           <section className="practice-seo-content" aria-labelledby="practice-seo-heading">
-            <p className="practice-kicker">PRACTICE MODES</p>
-            <h2 id="practice-seo-heading">Speaking and telemarketing practice with Orator</h2>
-            <p>
-              Use Speaking practice to rehearse a speech, presentation, or passage with a
-              voice-following teleprompter. Orator keeps your place as you read aloud and helps you
-              review speaking pace, pauses, and filler words so you can focus on one improvement at
-              a time.
-            </p>
-            <p>
-              Choose Telemarketing to rehearse a cold-call opener, product pitch, or follow-up script.
-              Optional caller roleplay speaks prepared customer objections, listens for your reply,
-              and resumes the script after a brief pause. The caller uses fixed browser-voiced prompts;
-              response cues are heuristic, not generative AI or a judgment of a real customer.
-            </p>
+            <div className="practice-seo-heading">
+              <p className="practice-kicker">PRACTICE MODES</p>
+              <h2 id="practice-seo-heading">Speaking and telemarketing practice with Orator</h2>
+            </div>
+            <div className="practice-seo-grid">
+              <article className="practice-mode-explainer practice-mode-speaking">
+                <span className="practice-mode-label">01 / SPEAKING</span>
+                <p>
+                  Use Speaking practice to rehearse a speech, presentation, or passage with a
+                  voice-following teleprompter. Orator keeps your place as you read aloud and helps
+                  you review speaking pace, pauses, and filler words so you can focus on one
+                  improvement at a time.
+                </p>
+              </article>
+              <article className="practice-mode-explainer practice-mode-telemarketing">
+                <span className="practice-mode-label">02 / TELEMARKETING</span>
+                <p>
+                  Choose Telemarketing to rehearse a cold-call opener, product pitch, or follow-up
+                  script. Optional caller roleplay speaks prepared customer objections, listens for
+                  your reply, and resumes the script after a brief pause. The caller uses fixed
+                  browser-voiced prompts; response cues are heuristic, not generative AI or a
+                  judgment of a real customer.
+                </p>
+              </article>
+            </div>
           </section>
 
           <div className="mt-10 grid gap-4 sm:grid-cols-3">

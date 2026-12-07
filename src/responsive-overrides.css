@@ -533,9 +533,9 @@
   cursor: pointer;
 }
 .practice-mode-switch button.is-active {
-  border-color: rgba(131, 240, 221, 0.35);
-  background: rgba(131, 240, 221, 0.1);
-  color: #c9fff5;
+  border-color: #83f0dd;
+  background: #83f0dd;
+  color: #07131f;
 }
 .practice-mode-switch button:focus-visible,
 .telemarketing-roleplay-toggle:focus-visible,
@@ -571,8 +571,10 @@
   transition: border-color 180ms ease, background-color 180ms ease, box-shadow 180ms ease;
 }
 .telemarketing-roleplay-toggle.is-active {
-  border-color: rgba(131, 240, 221, 0.55);
-  box-shadow: inset 3px 0 #83f0dd, 0 0 0 1px rgba(131, 240, 221, 0.08);
+  border-color: #83f0dd;
+  background: #83f0dd;
+  color: #07131f;
+  box-shadow: 0 8px 24px rgba(131, 240, 221, 0.12);
 }
 .telemarketing-roleplay-icon {
   display: grid;
@@ -598,33 +600,14 @@
   color: #9db1c8;
   font-size: 0.73rem;
 }
-.telemarketing-roleplay-switch {
-  position: relative;
-  width: 2.55rem;
-  height: 1.45rem;
-  flex: 0 0 2.55rem;
-  border: 1px solid #53677a;
-  border-radius: 999px;
-  background: #172b3d;
-  transition: background-color 180ms ease, border-color 180ms ease;
+.telemarketing-roleplay-toggle.is-active .telemarketing-roleplay-copy strong,
+.telemarketing-roleplay-toggle.is-active .telemarketing-roleplay-copy small {
+  color: #07131f;
 }
-.telemarketing-roleplay-switch > span {
-  position: absolute;
-  top: 0.16rem;
-  left: 0.17rem;
-  width: 1.02rem;
-  height: 1.02rem;
-  border-radius: 50%;
-  background: #b7c5d6;
-  transition: transform 180ms ease, background-color 180ms ease;
-}
-.telemarketing-roleplay-switch.is-on {
-  border-color: #83f0dd;
-  background: rgba(131, 240, 221, 0.2);
-}
-.telemarketing-roleplay-switch.is-on > span {
-  background: #83f0dd;
-  transform: translateX(1.05rem);
+.telemarketing-roleplay-toggle.is-active .telemarketing-roleplay-icon {
+  border-color: rgba(7, 19, 31, 0.2);
+  background: rgba(7, 19, 31, 0.08);
+  color: #07131f;
 }
 .telemarketing-roleplay-toggle:hover {
   border-color: rgba(131, 240, 221, 0.5);
@@ -740,25 +723,55 @@
 .practice-seo-content {
   width: min(100%, 64rem);
   margin: clamp(2.5rem, 6vw, 4rem) auto 0;
-  padding: clamp(1.25rem, 3vw, 2rem) 0;
-  border-top: 1px solid rgba(157, 177, 200, 0.2);
+  padding: clamp(1.25rem, 3vw, 2rem);
+  border: 1px solid rgba(131, 240, 221, 0.2);
+  border-radius: 0.55rem;
+  background: linear-gradient(125deg, rgba(14, 39, 52, 0.92), rgba(7, 20, 33, 0.96));
+  box-shadow: 0 16px 40px rgba(0, 0, 0, 0.14);
   color: #bfd0e6;
 }
+.practice-seo-heading {
+  max-width: 46rem;
+  margin-bottom: 1.25rem;
+}
 .practice-seo-content .practice-kicker {
-  margin: 0 0 0.55rem;
+  margin: 0 0 0.45rem;
   color: #83f0dd;
   font-size: 0.7rem;
 }
 .practice-seo-content h2 {
-  margin: 0 0 0.8rem;
+  margin: 0;
   color: #f3f7fc;
   font-family: var(--font-display);
   font-size: clamp(1.35rem, 2.4vw, 1.8rem);
   line-height: 1.2;
 }
-.practice-seo-content p:not(.practice-kicker) {
-  max-width: 62rem;
-  margin: 0.65rem 0 0;
+.practice-seo-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.8rem;
+}
+.practice-mode-explainer {
+  min-width: 0;
+  padding: 1rem 1rem 1rem 1.1rem;
+  border: 1px solid rgba(157, 177, 200, 0.15);
+  border-left: 3px solid #83f0dd;
+  border-radius: 0.35rem;
+  background: rgba(255, 255, 255, 0.025);
+}
+.practice-mode-telemarketing {
+  border-left-color: #edaa62;
+}
+.practice-mode-label {
+  color: #83f0dd;
+  font-size: 0.66rem;
+  font-weight: 700;
+}
+.practice-mode-telemarketing .practice-mode-label {
+  color: #edaa62;
+}
+.practice-mode-explainer p {
+  margin: 0.55rem 0 0;
   font-size: 0.9rem;
   line-height: 1.75;
 }
@@ -820,6 +833,9 @@
     min-height: 4rem;
     padding-inline: 0.7rem;
   }
+  .practice-seo-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
   .caller-interruption-actions button {
     flex: 1 1 100%;
   }
@@ -827,9 +843,7 @@
 @media (prefers-reduced-motion: reduce) {
   .practice-mode-switch button,
   .caller-interruption-actions button,
-  .telemarketing-roleplay-toggle,
-  .telemarketing-roleplay-switch,
-  .telemarketing-roleplay-switch > span {
+  .telemarketing-roleplay-toggle {
     transition: none;
   }
 }
@@ -901,6 +915,18 @@
     opacity: 1;
     transform: none;
   }
+}
+.premium-tool-button.premium-tool-button-active {
+  border-color: #83f0dd;
+  background: #83f0dd;
+  color: #07131f;
+}
+.premium-tool-button.premium-tool-button-active strong,
+.premium-tool-button.premium-tool-button-active small {
+  color: #07131f;
+}
+.premium-tool-button.premium-tool-button-active > svg {
+  color: #07131f;
 }
 @media (max-width: 640px) {
   html {
