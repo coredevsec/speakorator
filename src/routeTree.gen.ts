@@ -23,6 +23,7 @@ import { Route as SignInRouteImport } from './routes/sign-in'
 import { Route as SignUpRouteImport } from './routes/sign-up'
 import { Route as StatusRouteImport } from './routes/status'
 import { Route as SupportRouteImport } from './routes/support'
+import { Route as TelemarketingRouteImport } from './routes/telemarketing'
 import { Route as TermsRouteImport } from './routes/terms'
 import { Route as VoiceTypingRouteImport } from './routes/voice-typing'
 import { Route as ApiFlutterwaveCheckoutRouteImport } from './routes/api/flutterwave-checkout'
@@ -98,6 +99,11 @@ const SupportRoute = SupportRouteImport.update({
   path: '/support',
   getParentRoute: () => rootRouteImport,
 } as any)
+const TelemarketingRoute = TelemarketingRouteImport.update({
+  id: '/telemarketing',
+  path: '/telemarketing',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const TermsRoute = TermsRouteImport.update({
   id: '/terms',
   path: '/terms',
@@ -134,6 +140,7 @@ export interface FileRoutesByFullPath {
   '/sign-up': typeof SignUpRoute
   '/status': typeof StatusRoute
   '/support': typeof SupportRoute
+  '/telemarketing': typeof TelemarketingRoute
   '/terms': typeof TermsRoute
   '/voice-typing': typeof VoiceTypingRoute
   '/api/flutterwave-checkout': typeof ApiFlutterwaveCheckoutRoute
@@ -154,6 +161,7 @@ export interface FileRoutesByTo {
   '/sign-up': typeof SignUpRoute
   '/status': typeof StatusRoute
   '/support': typeof SupportRoute
+  '/telemarketing': typeof TelemarketingRoute
   '/terms': typeof TermsRoute
   '/voice-typing': typeof VoiceTypingRoute
   '/api/flutterwave-checkout': typeof ApiFlutterwaveCheckoutRoute
@@ -175,6 +183,7 @@ export interface FileRoutesById {
   '/sign-up': typeof SignUpRoute
   '/status': typeof StatusRoute
   '/support': typeof SupportRoute
+  '/telemarketing': typeof TelemarketingRoute
   '/terms': typeof TermsRoute
   '/voice-typing': typeof VoiceTypingRoute
   '/api/flutterwave-checkout': typeof ApiFlutterwaveCheckoutRoute
@@ -197,6 +206,7 @@ export interface FileRouteTypes {
     | '/sign-up'
     | '/status'
     | '/support'
+    | '/telemarketing'
     | '/terms'
     | '/voice-typing'
     | '/api/flutterwave-checkout'
@@ -217,6 +227,7 @@ export interface FileRouteTypes {
     | '/sign-up'
     | '/status'
     | '/support'
+    | '/telemarketing'
     | '/terms'
     | '/voice-typing'
     | '/api/flutterwave-checkout'
@@ -237,6 +248,7 @@ export interface FileRouteTypes {
     | '/sign-up'
     | '/status'
     | '/support'
+    | '/telemarketing'
     | '/terms'
     | '/voice-typing'
     | '/api/flutterwave-checkout'
@@ -258,6 +270,7 @@ export interface RootRouteChildren {
   SignUpRoute: typeof SignUpRoute
   StatusRoute: typeof StatusRoute
   SupportRoute: typeof SupportRoute
+  TelemarketingRoute: typeof TelemarketingRoute
   TermsRoute: typeof TermsRoute
   VoiceTypingRoute: typeof VoiceTypingRoute
   ApiFlutterwaveCheckoutRoute: typeof ApiFlutterwaveCheckoutRoute
@@ -364,6 +377,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof SupportRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/telemarketing': {
+      id: '/telemarketing'
+      path: '/telemarketing'
+      fullPath: '/telemarketing'
+      preLoaderRoute: typeof TelemarketingRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/terms': {
       id: '/terms'
       path: '/terms'
@@ -410,6 +430,7 @@ const rootRouteChildren: RootRouteChildren = {
   SignUpRoute: SignUpRoute,
   StatusRoute: StatusRoute,
   SupportRoute: SupportRoute,
+  TelemarketingRoute: TelemarketingRoute,
   TermsRoute: TermsRoute,
   VoiceTypingRoute: VoiceTypingRoute,
   ApiFlutterwaveCheckoutRoute: ApiFlutterwaveCheckoutRoute,

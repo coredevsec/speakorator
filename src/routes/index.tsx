@@ -16,19 +16,18 @@ export const Route = createFileRoute("/")({
   head: () => ({
     meta: [
       {
-        title:
-          "Orator by Corenator - Free AI Public Speaking Practice App | Voice-Following Teleprompter",
+        title: "Orator by Corenator | Public Speaking and Telemarketing Practice",
       },
       {
         name: "description",
         content:
-          "Orator by Corenator is an AI public-speaking practice app with a voice-following teleprompter and feedback on pace, clarity, filler words, and pauses.",
+          "Orator by Corenator offers voice-following public-speaking and telemarketing practice, call scripts, simulated caller objections, and delivery feedback.",
       },
-      { property: "og:title", content: "Orator by Corenator | Practice with Confidence" },
+      { property: "og:title", content: "Orator by Corenator | Speaking and Telemarketing Practice" },
       {
         property: "og:description",
         content:
-          "Build speaking confidence with guided word-by-word practice, real-time feedback, and a premium path for deeper performance analytics.",
+          "Practice speeches and sales calls with a voice-following teleprompter, ready-made telemarketing scripts, simulated caller objections, and feedback.",
       },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
@@ -61,7 +60,7 @@ const homeStructuredData = {
       applicationCategory: "BusinessApplication",
       operatingSystem: "Web",
       description:
-        "AI public-speaking practice app and voice-following teleprompter with feedback on pace, clarity, filler words, and pauses.",
+        "Public-speaking and telemarketing practice app with a voice-following teleprompter, ready-made call scripts, simulated caller objections, and delivery feedback.",
       url: "https://www.corenator.com/orator",
       sameAs: ["https://orator.corenator.com/"],
       creator: { "@id": "https://www.corenator.com/#organization" },

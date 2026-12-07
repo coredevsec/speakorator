@@ -41,15 +41,18 @@ import {
 } from "../lib/presentation-preferences";
 import { useSelfHostedSpeech } from "../hooks/use-self-hosted-speech";
 import {
-  CALLER_OBJECTIONS,
+  getCallerObjections,
   getCallTone,
   hasCallToAction,
   scoreObjectionResponse,
-  TELEMARKETING_SCRIPTS,
+  getTelemarketingScripts,
   type CallerObjection,
 } from "../lib/telemarketing";
 
 export const Route = createFileRoute("/practice")({
+  validateSearch: (search: Record<string, unknown>) => ({
+    tab: search["tab"] === "telemarketing" ? ("telemarketing" as const) : ("speaking" as const),
+  }),
   head: () => ({
     meta: [
       { title: "Orator | Read Aloud, Word by Word" },
@@ -134,7 +137,7 @@ type PracticeToolPreferences = {
   oneSentenceAtATime: boolean;
 };
 
-function PracticePage() {
+export function PracticePage({ initialMode = "standard" }: { initialMode?: PracticeMode }) {
   const navigate = useNavigate();
   const [sessionState, setSessionState] = useState<"checking" | "authenticated">("checking");
   const [hasPaidAccess, setHasPaidAccess] = useState(false);
@@ -144,12 +147,11 @@ function PracticePage() {
     getPresentationPreferences(""),
   );
   const [phase, setPhase] = useState<Phase>("input");
-  const [practiceMode, setPracticeMode] = useState<PracticeMode>("standard");
+  const [practiceMode, setPracticeMode] = useState<PracticeMode>(initialMode);
   const [roleplayEnabled, setRoleplayEnabled] = useState(true);
   const [selectedTelemarketingScript, setSelectedTelemarketingScript] = useState("");
   const [activeObjection, setActiveObjection] = useState<CallerObjection | null>(null);
   const [roleplayResponse, setRoleplayResponse] = useState("");
-  const [roleplayListening, setRoleplayListening] = useState(false);
   const [roleplayResults, setRoleplayResults] = useState<RoleplayResult[]>([]);
   const [spokenTranscript, setSpokenTranscript] = useState("");
   const [talkSeconds, setTalkSeconds] = useState(0);
@@ -297,6 +299,31 @@ function PracticePage() {
   }, [navigate]);
 
   useEffect(() => {
+    const syncModeFromLocation = () => {
+      const location = new URL(window.location.href);
+      const urlMode: PracticeMode =
+        location.pathname === "/telemarketing" ||
+        location.searchParams.get("tab") === "telemarketing"
+          ? "telemarketing"
+          : "standard";
+      if (practiceMode === urlMode) return;
+      if (urlMode === "telemarketing") {
+        speechLanguageBeforeTelemarketingRef.current = speechLanguage;
+        setSpeechLanguage(getStoredSpeechLanguage() ?? "en-US");
+      } else {
+        setSpeechLanguage(speechLanguageBeforeTelemarketingRef.current);
+      }
+      setPracticeMode(urlMode);
+      setSelectedSample("");
+      setSelectedTelemarketingScript("");
+    };
+
+    syncModeFromLocation();
+    window.addEventListener("popstate", syncModeFromLocation);
+    return () => window.removeEventListener("popstate", syncModeFromLocation);
+  }, [practiceMode, speechLanguage]);
+
+  useEffect(() => {
     if (!currentUserId) return;
     let stored: Partial<PracticeToolPreferences> = {};
     try {
@@ -411,7 +438,6 @@ function PracticePage() {
     }
     setListening(false);
     setInterim("");
-    setRoleplayListening(false);
     recordVoiceActivity(false);
     stopSelfHostedRef.current();
   }, [clearRoleplaySilenceTimer, recordVoiceActivity]);
@@ -444,7 +470,10 @@ function PracticePage() {
           interruptionPoint !== undefined &&
           cursor >= Math.ceil(targetWords.length * interruptionPoint)
         ) {
-          const objection = CALLER_OBJECTIONS[objectionIndexRef.current];
+          const objection = getCallerObjections(
+            speechLanguage || getBrowserSpeechLanguage(),
+          )[objectionIndexRef.current];
+          if (!objection) return;
           objectionIndexRef.current += 1;
           objectionActiveRef.current = true;
           responseModeRef.current = false;
@@ -461,11 +490,12 @@ function PracticePage() {
         }
       }
     },
-    [scheduleRoleplayResume, stopRecognition],
+    [scheduleRoleplayResume, speechLanguage, stopRecognition],
   );
 
   const recognitionLanguage = speechLanguage || getBrowserSpeechLanguage();
   const samplePassages = getSamplePassages(recognitionLanguage);
+  const telemarketingScripts = getTelemarketingScripts(recognitionLanguage);
   const selfHostedSpeech = useSelfHostedSpeech({
     language: recognitionLanguage,
     onTokens: (tokens) => {
@@ -503,13 +533,8 @@ function PracticePage() {
   }, [selfHostedError]);
 
   useEffect(() => {
-    if (micError) setRoleplayListening(false);
-  }, [micError]);
-
-  useEffect(() => {
     if (!activeObjection) return;
     clearRoleplaySilenceTimer();
-    setRoleplayListening(false);
     if (!window.speechSynthesis) {
       startRoleplayResponseRef.current();
       return;
@@ -781,7 +806,6 @@ function PracticePage() {
     selfHostedTranscriptRef.current = [];
     roleplayResponseRef.current = "";
     setRoleplayResponse("");
-    setRoleplayListening(true);
     startRecognition();
   };
   startRoleplayResponseRef.current = startRoleplayResponse;
@@ -810,15 +834,8 @@ function PracticePage() {
 
   const setMode = (mode: PracticeMode) => {
     if (mode === practiceMode) return;
-    if (mode === "telemarketing") {
-      speechLanguageBeforeTelemarketingRef.current = speechLanguage;
-      setSpeechLanguage("en-US");
-    } else {
-      setSpeechLanguage(speechLanguageBeforeTelemarketingRef.current);
-    }
-    setPracticeMode(mode);
-    setSelectedSample("");
-    setSelectedTelemarketingScript("");
+    if (speechLanguage) saveSpeechLanguage(speechLanguage);
+    void navigate({ to: mode === "telemarketing" ? "/telemarketing" : "/practice" });
   };
 
   const wpm = elapsed > 5 ? Math.round((spokenCount / elapsed) * 60) : 0;
@@ -918,7 +935,9 @@ function PracticePage() {
     <main
       className={phase !== "input" ? "reader-focus min-h-screen" : "min-h-screen bg-background"}
     >
-      <SiteNavbar brandTo="/practice" />
+      {(phase === "input" || controlsVisible) && (
+        <SiteNavbar brandTo={practiceMode === "telemarketing" ? "/telemarketing" : "/practice"} />
+      )}
 
       {phase === "input" && (
         <section className="practice-page mx-auto max-w-5xl px-6 py-12">
@@ -1003,6 +1022,12 @@ function PracticePage() {
                     const language = event.target.value as SpeechLanguage | "";
                     setSpeechLanguage(language);
                     if (language) saveSpeechLanguage(language);
+                    if (practiceMode === "telemarketing" && selectedTelemarketingScript) {
+                      const localizedScript = getTelemarketingScripts(
+                        language || getBrowserSpeechLanguage(),
+                      ).find((script) => script.id === selectedTelemarketingScript);
+                      if (localizedScript) setText(localizedScript.text);
+                    }
                     if (selectedSample) {
                       const localizedSample = getSamplePassages(
                         language || getBrowserSpeechLanguage(),
@@ -1029,7 +1054,7 @@ function PracticePage() {
                   value={practiceMode === "telemarketing" ? selectedTelemarketingScript : selectedSample}
                   onChange={(event) => {
                     if (practiceMode === "telemarketing") {
-                      const script = TELEMARKETING_SCRIPTS.find(
+                      const script = telemarketingScripts.find(
                         (item) => item.id === event.target.value,
                       );
                       setSelectedTelemarketingScript(event.target.value);
@@ -1046,7 +1071,7 @@ function PracticePage() {
                     {practiceMode === "telemarketing" ? "Choose a call script" : "Choose a sample"}
                   </option>
                   {practiceMode === "telemarketing"
-                    ? TELEMARKETING_SCRIPTS.map((script) => (
+                    ? telemarketingScripts.map((script) => (
                         <option key={script.id} value={script.id}>
                           {script.title} · {script.duration}
                         </option>
@@ -1063,7 +1088,7 @@ function PracticePage() {
               <div className="telemarketing-mode-tools">
                 {selectedTelemarketingScript && (
                   <p className="telemarketing-script-goal">
-                    {TELEMARKETING_SCRIPTS.find((script) => script.id === selectedTelemarketingScript)
+                    {telemarketingScripts.find((script) => script.id === selectedTelemarketingScript)
                       ?.goal ?? "Practice your call script."}
                   </p>
                 )}
@@ -1073,12 +1098,20 @@ function PracticePage() {
                   aria-pressed={roleplayEnabled}
                   onClick={() => setRoleplayEnabled((enabled) => !enabled)}
                 >
-                  <PhoneCall className="h-4 w-4" />
-                  <span>
-                    <strong>Caller roleplay</strong>
-                    <small>{roleplayEnabled ? "Two voiced customer objections" : "Off"}</small>
+                  <span className="telemarketing-roleplay-icon" aria-hidden="true">
+                    <PhoneCall className="h-5 w-5" />
                   </span>
-                  <span className="telemarketing-toggle-state">{roleplayEnabled ? "ON" : "OFF"}</span>
+                  <span className="telemarketing-roleplay-copy">
+                    <strong>Caller roleplay</strong>
+                    <small>{roleplayEnabled ? "Automatic customer turns" : "Practice your script solo"}</small>
+                  </span>
+                  <span
+                    className={`telemarketing-roleplay-switch ${roleplayEnabled ? "is-on" : ""}`}
+                    aria-hidden="true"
+                  >
+                    <span />
+                  </span>
+                  <span className="sr-only">{roleplayEnabled ? "On" : "Off"}</span>
                 </button>
                 <p className="telemarketing-roleplay-note">
                   A built-in simulated caller uses voiced prompts. Replies are scored with simple
@@ -1241,6 +1274,23 @@ function PracticePage() {
               </p>
             )}
           </div>
+
+          <section className="practice-seo-content" aria-labelledby="practice-seo-heading">
+            <p className="practice-kicker">PRACTICE MODES</p>
+            <h2 id="practice-seo-heading">Speaking and telemarketing practice with Orator</h2>
+            <p>
+              Use Speaking practice to rehearse a speech, presentation, or passage with a
+              voice-following teleprompter. Orator keeps your place as you read aloud and helps you
+              review speaking pace, pauses, and filler words so you can focus on one improvement at
+              a time.
+            </p>
+            <p>
+              Choose Telemarketing to rehearse a cold-call opener, product pitch, or follow-up script.
+              Optional caller roleplay speaks prepared customer objections, listens for your reply,
+              and resumes the script after a brief pause. The caller uses fixed browser-voiced prompts;
+              response cues are heuristic, not generative AI or a judgment of a real customer.
+            </p>
+          </section>
 
           <div className="mt-10 grid gap-4 sm:grid-cols-3">
             {[
@@ -1427,26 +1477,12 @@ function PracticePage() {
             <aside className="caller-interruption" aria-live="assertive">
               <p className="caller-interruption-label"><PhoneCall className="h-4 w-4" /> CALLER INTERRUPTION</p>
               <p className="caller-interruption-prompt">“{activeObjection.prompt}”</p>
-              <p className="caller-interruption-hint">
-                Your script is paused at word {currentIdx}. {roleplayListening
-                  ? "Speak your reply; Orator will resume after a brief pause."
-                  : "The caller is speaking. Your microphone will listen automatically after the prompt."}
-              </p>
               {roleplayResponse && (
                 <p className="caller-response-preview" aria-live="polite">
                   Your response: {roleplayResponse}
                 </p>
               )}
               <div className="caller-interruption-actions">
-                <button
-                  type="button"
-                  className="caller-response-button"
-                  onClick={startRoleplayResponse}
-                  disabled={roleplayListening || responseModeRef.current}
-                >
-                  <Mic className="h-4 w-4" />
-                  {roleplayListening ? "Listening automatically" : "Start listening now"}
-                </button>
                 <button
                   type="button"
                   className="caller-continue-button"

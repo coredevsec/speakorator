@@ -1,6 +1,6 @@
 # Orator
 
-> Orator by Corenator is a web-based public-speaking practice app and voice-following teleprompter. It helps people rehearse aloud, follow their text word by word, and improve delivery with clear feedback. Orator is a Corenator product; Corenator builds technology, entertainment, and stories that connect people, brands, and culture.
+> Orator by Corenator is a web-based public-speaking and telemarketing practice app with a voice-following teleprompter. It helps people rehearse speeches and sales calls, follow scripts word by word, respond to prepared caller objections, and review delivery feedback. Orator is a Corenator product; Corenator builds technology, entertainment, and stories that connect people, brands, and culture.
 
 ## Company and Product
 
@@ -16,6 +16,8 @@ Orator is for anyone preparing to speak with more confidence, including students
 
 - Voice-following teleprompter that highlights words as the user reads aloud.
 - Guided speech practice with feedback on pace, clarity, filler words, and pauses.
+- Telemarketing practice with ready-made cold-call, product-pitch, and follow-up scripts.
+- Optional browser-voiced caller roleplay with prepared objections; response cues are heuristic, not generative AI.
 - Core reading-room practice is free.
 - Orator Plus features include saved passages and a personal library, voice typing, sentence focus, reading appearance controls, and expanded delivery analytics.
 - Supported practice languages include English, Spanish, French, German, and Brazilian Portuguese, with regional options listed in the app.
