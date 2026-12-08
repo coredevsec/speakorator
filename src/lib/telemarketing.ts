@@ -134,6 +134,48 @@ export function getTelemarketingScripts(language: SpeechLanguage): Telemarketing
   }));
 }
 
+type CallerRoleplayLabels = {
+  title: string;
+  enabled: string;
+  disabled: string;
+};
+
+const callerRoleplayLabels: Record<"en" | "es" | "fr" | "de" | "pt", CallerRoleplayLabels> = {
+  en: {
+    title: "Caller roleplay",
+    enabled: "Automatic customer turns",
+    disabled: "Practice your script solo",
+  },
+  es: {
+    title: "Simulación de llamada",
+    enabled: "Turnos automáticos del cliente",
+    disabled: "Practica el guion por tu cuenta",
+  },
+  fr: {
+    title: "Simulation d’appel",
+    enabled: "Réponses automatiques du client",
+    disabled: "Entraînez-vous seul avec votre script",
+  },
+  de: {
+    title: "Anruf-Rollenspiel",
+    enabled: "Automatische Kundeneinwände",
+    disabled: "Üben Sie Ihr Skript allein",
+  },
+  pt: {
+    title: "Simulação de chamada",
+    enabled: "Respostas automáticas do cliente",
+    disabled: "Pratique o roteiro por conta própria",
+  },
+};
+
+export function getCallerRoleplayLabels(language: SpeechLanguage): CallerRoleplayLabels {
+  if (language.startsWith("es-")) return callerRoleplayLabels.es;
+  if (language === "fr-FR") return callerRoleplayLabels.fr;
+  if (language === "de-DE") return callerRoleplayLabels.de;
+  if (language === "pt-BR") return callerRoleplayLabels.pt;
+  return callerRoleplayLabels.en;
+}
+
 export const CALLER_OBJECTIONS = [
   {
     id: "busy",

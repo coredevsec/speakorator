@@ -43,6 +43,7 @@ import { useSelfHostedSpeech } from "../hooks/use-self-hosted-speech";
 import {
   getCallerObjections,
   getCallTone,
+  getCallerRoleplayLabels,
   hasCallToAction,
   scoreObjectionResponse,
   getTelemarketingScripts,
@@ -494,6 +495,7 @@ export function PracticePage({ initialMode = "standard" }: { initialMode?: Pract
   );
 
   const recognitionLanguage = speechLanguage || getBrowserSpeechLanguage();
+  const callerRoleplayLabels = getCallerRoleplayLabels(recognitionLanguage);
   const samplePassages = getSamplePassages(recognitionLanguage);
   const telemarketingScripts = getTelemarketingScripts(recognitionLanguage);
   const selfHostedSpeech = useSelfHostedSpeech({
@@ -1106,9 +1108,11 @@ export function PracticePage({ initialMode = "standard" }: { initialMode?: Pract
                     <PhoneCall className="h-5 w-5" />
                   </span>
                   <span className="telemarketing-roleplay-copy">
-                    <strong>Caller roleplay</strong>
+                    <strong>{callerRoleplayLabels.title}</strong>
                     <small>
-                      {roleplayEnabled ? "Automatic customer turns" : "Practice your script solo"}
+                      {roleplayEnabled
+                        ? callerRoleplayLabels.enabled
+                        : callerRoleplayLabels.disabled}
                     </small>
                   </span>
                 </button>
