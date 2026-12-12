@@ -24,6 +24,7 @@ export const Route = createFileRoute("/")({
           "Orator by Corenator offers voice-following public-speaking and telemarketing practice, call scripts, simulated caller objections, and delivery feedback.",
       },
       { property: "og:title", content: "Orator by Corenator | Speaking and Telemarketing Practice" },
+      { property: "og:site_name", content: "Orator by Corenator" },
       {
         property: "og:description",
         content:
@@ -32,7 +33,13 @@ export const Route = createFileRoute("/")({
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
       { property: "og:url", content: "https://orator.corenator.com/" },
-      { property: "og:image", content: "https://orator.corenator.com/og-image.png" },
+      { property: "og:image", content: "https://orator.corenator.com/apple-touch-icon.png" },
+      { property: "og:image:alt", content: "Orator by Corenator logo" },
+      { property: "og:image:type", content: "image/png" },
+      { property: "og:image:width", content: "180" },
+      { property: "og:image:height", content: "180" },
+      { name: "twitter:image", content: "https://orator.corenator.com/apple-touch-icon.png" },
+      { name: "twitter:image:alt", content: "Orator by Corenator logo" },
       { name: "robots", content: "index, follow" },
     ],
     links: [{ rel: "canonical", href: "https://orator.corenator.com/" }],
@@ -52,6 +59,13 @@ const homeStructuredData = {
       email: "support@corenator.com",
       description:
         "A company building technology, entertainment, and stories that connect people, brands, and culture.",
+    },
+    {
+      "@type": "WebSite",
+      "@id": "https://orator.corenator.com/#website",
+      name: "Orator by Corenator",
+      alternateName: "Orator",
+      url: "https://orator.corenator.com/",
     },
     {
       "@type": "SoftwareApplication",

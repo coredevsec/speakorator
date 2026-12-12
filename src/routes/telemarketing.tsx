@@ -15,6 +15,7 @@ export const Route = createFileRoute("/telemarketing")({
           "Rehearse cold-call openers, product pitches, and follow-up scripts in multiple languages with Orator's voice-following practice and simulated caller roleplay.",
       },
       { property: "og:title", content: "Telemarketing Call Practice | Orator by Corenator" },
+      { property: "og:site_name", content: "Orator by Corenator" },
       {
         property: "og:description",
         content:
@@ -22,7 +23,14 @@ export const Route = createFileRoute("/telemarketing")({
       },
       { property: "og:type", content: "website" },
       { property: "og:url", content: "https://orator.corenator.com/telemarketing" },
+      { property: "og:image", content: "https://orator.corenator.com/apple-touch-icon.png" },
+      { property: "og:image:alt", content: "Orator by Corenator logo" },
+      { property: "og:image:type", content: "image/png" },
+      { property: "og:image:width", content: "180" },
+      { property: "og:image:height", content: "180" },
       { name: "twitter:card", content: "summary_large_image" },
+      { name: "twitter:image", content: "https://orator.corenator.com/apple-touch-icon.png" },
+      { name: "twitter:image:alt", content: "Orator by Corenator logo" },
       { name: "robots", content: "index, follow" },
     ],
     links: [{ rel: "canonical", href: "https://orator.corenator.com/telemarketing" }],

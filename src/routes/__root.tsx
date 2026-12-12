@@ -18,8 +18,9 @@ import responsiveCss from "../responsive-overrides.css?url";
 const websiteStructuredData = {
   "@context": "https://schema.org",
   "@type": "WebSite",
+  "@id": "https://orator.corenator.com/#website",
   name: "Orator by Corenator",
-  alternateName: "Orator AI",
+  alternateName: "Orator",
   url: "https://orator.corenator.com/",
 };
 
@@ -107,7 +108,13 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
       { property: "og:url", content: "https://orator.corenator.com/" },
-      { property: "og:image", content: "https://orator.corenator.com/og-image.png" },
+      { property: "og:image", content: "https://orator.corenator.com/apple-touch-icon.png" },
+      { property: "og:image:alt", content: "Orator by Corenator logo" },
+      { property: "og:image:type", content: "image/png" },
+      { property: "og:image:width", content: "180" },
+      { property: "og:image:height", content: "180" },
+      { name: "twitter:image", content: "https://orator.corenator.com/apple-touch-icon.png" },
+      { name: "twitter:image:alt", content: "Orator by Corenator logo" },
       { name: "robots", content: "index, follow" },
     ],
     links: [
@@ -123,8 +130,8 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
         rel: "stylesheet",
         href: legalCss,
       },
-      { rel: "icon", href: "/favicon.ico", sizes: "any" },
-      { rel: "icon", href: "/favicon.svg", type: "image/svg+xml" },
+      { rel: "icon", href: "/orator-mark.svg", type: "image/svg+xml", sizes: "any" },
+      { rel: "icon", href: "/apple-touch-icon.png", type: "image/png", sizes: "180x180" },
       {
         rel: "apple-touch-icon",
         href: "/apple-touch-icon.png",
