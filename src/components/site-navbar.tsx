@@ -80,7 +80,7 @@ export function SiteNavbar({
               <Link to="/about">About</Link>
               <Link to="/pricing">Pricing</Link>
               <Link to="/blog">Blog</Link>
-              <Link to="/sign-up" className="landing-nav-cta orator-get-started" style={{ color: "#0a1a27" }}>
+              <Link to="/sign-up" className="landing-nav-cta orator-get-started orator-action-cta">
                 Get Started
               </Link>
             </nav>
@@ -107,8 +107,7 @@ export function SiteNavbar({
                   </Link>
                   <Link
                     to="/sign-up"
-                    className="landing-nav-cta orator-get-started"
-                    style={{ color: "#0a1a27" }}
+                    className="landing-nav-cta orator-get-started orator-action-cta"
                     onClick={() => setMenuOpen(false)}
                   >
                     Get Started

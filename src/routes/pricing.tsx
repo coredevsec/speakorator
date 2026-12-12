@@ -107,7 +107,7 @@ function PricingPage() {
                   <li><CheckCircle2 className="h-4 w-4" /> Voice typing tools</li>
                   <li><CheckCircle2 className="h-4 w-4" /> Mobile and desktop access</li>
                 </ul>
-                <Link to="/billing" className="landing-nav-cta orator-pricing-button">
+                <Link to="/billing" className="landing-nav-cta orator-pricing-button orator-action-cta">
                   Choose Plan
                 </Link>
               </article>

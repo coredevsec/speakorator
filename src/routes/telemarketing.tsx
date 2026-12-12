@@ -114,7 +114,7 @@ function TelemarketingPage() {
                 Create your free account
               </Link>
             </div>
-            <p className="telemarketing-roleplay-note mt-3">
+            <p className="telemarketing-roleplay-note mt-3 text-center">
               An account is required to start a practice session.
             </p>
           </section>

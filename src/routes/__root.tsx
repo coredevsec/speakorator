@@ -198,10 +198,12 @@ function SiteFooter() {
               </span>
               <span>Orator</span>
             </Link>
-            <p>By Corenator</p>
-            <a href="mailto:support@corenator.com" className="site-footer-support-email">
-              Support
-            </a>
+            <div className="site-footer-brand-meta">
+              <p>By Corenator</p>
+              <a href="mailto:support@corenator.com" className="site-footer-support-email">
+                Support
+              </a>
+            </div>
           </div>
 
           <nav className="site-footer-columns" aria-label="Footer navigation">

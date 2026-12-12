@@ -21,6 +21,7 @@ import { Route as SavedPracticesRouteImport } from './routes/saved-practices'
 import { Route as SettingsRouteImport } from './routes/settings'
 import { Route as SignInRouteImport } from './routes/sign-in'
 import { Route as SignUpRouteImport } from './routes/sign-up'
+import { Route as SpeakingPracticeRouteImport } from './routes/speaking-practice'
 import { Route as StatusRouteImport } from './routes/status'
 import { Route as SupportRouteImport } from './routes/support'
 import { Route as TelemarketingRouteImport } from './routes/telemarketing'
@@ -89,6 +90,11 @@ const SignUpRoute = SignUpRouteImport.update({
   path: '/sign-up',
   getParentRoute: () => rootRouteImport,
 } as any)
+const SpeakingPracticeRoute = SpeakingPracticeRouteImport.update({
+  id: '/speaking-practice',
+  path: '/speaking-practice',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const StatusRoute = StatusRouteImport.update({
   id: '/status',
   path: '/status',
@@ -138,6 +144,7 @@ export interface FileRoutesByFullPath {
   '/settings': typeof SettingsRoute
   '/sign-in': typeof SignInRoute
   '/sign-up': typeof SignUpRoute
+  '/speaking-practice': typeof SpeakingPracticeRoute
   '/status': typeof StatusRoute
   '/support': typeof SupportRoute
   '/telemarketing': typeof TelemarketingRoute
@@ -159,6 +166,7 @@ export interface FileRoutesByTo {
   '/settings': typeof SettingsRoute
   '/sign-in': typeof SignInRoute
   '/sign-up': typeof SignUpRoute
+  '/speaking-practice': typeof SpeakingPracticeRoute
   '/status': typeof StatusRoute
   '/support': typeof SupportRoute
   '/telemarketing': typeof TelemarketingRoute
@@ -181,6 +189,7 @@ export interface FileRoutesById {
   '/settings': typeof SettingsRoute
   '/sign-in': typeof SignInRoute
   '/sign-up': typeof SignUpRoute
+  '/speaking-practice': typeof SpeakingPracticeRoute
   '/status': typeof StatusRoute
   '/support': typeof SupportRoute
   '/telemarketing': typeof TelemarketingRoute
@@ -204,6 +213,7 @@ export interface FileRouteTypes {
     | '/settings'
     | '/sign-in'
     | '/sign-up'
+    | '/speaking-practice'
     | '/status'
     | '/support'
     | '/telemarketing'
@@ -225,6 +235,7 @@ export interface FileRouteTypes {
     | '/settings'
     | '/sign-in'
     | '/sign-up'
+    | '/speaking-practice'
     | '/status'
     | '/support'
     | '/telemarketing'
@@ -246,6 +257,7 @@ export interface FileRouteTypes {
     | '/settings'
     | '/sign-in'
     | '/sign-up'
+    | '/speaking-practice'
     | '/status'
     | '/support'
     | '/telemarketing'
@@ -268,6 +280,7 @@ export interface RootRouteChildren {
   SettingsRoute: typeof SettingsRoute
   SignInRoute: typeof SignInRoute
   SignUpRoute: typeof SignUpRoute
+  SpeakingPracticeRoute: typeof SpeakingPracticeRoute
   StatusRoute: typeof StatusRoute
   SupportRoute: typeof SupportRoute
   TelemarketingRoute: typeof TelemarketingRoute
@@ -363,6 +376,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof SignUpRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/speaking-practice': {
+      id: '/speaking-practice'
+      path: '/speaking-practice'
+      fullPath: '/speaking-practice'
+      preLoaderRoute: typeof SpeakingPracticeRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/status': {
       id: '/status'
       path: '/status'
@@ -428,6 +448,7 @@ const rootRouteChildren: RootRouteChildren = {
   SettingsRoute: SettingsRoute,
   SignInRoute: SignInRoute,
   SignUpRoute: SignUpRoute,
+  SpeakingPracticeRoute: SpeakingPracticeRoute,
   StatusRoute: StatusRoute,
   SupportRoute: SupportRoute,
   TelemarketingRoute: TelemarketingRoute,

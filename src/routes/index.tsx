@@ -1,5 +1,12 @@
 ﻿import { createFileRoute, Link, useNavigate } from "@tanstack/react-router";
-import { CheckCircle2, ChevronLeft, ChevronRight, Mic, ShieldCheck, Sparkles } from "lucide-react";
+import {
+  CheckCircle2,
+  ChevronLeft,
+  ChevronRight,
+  Mic,
+  ShieldCheck,
+  Sparkles,
+} from "lucide-react";
 import { useEffect, useRef, useState } from "react";
 import * as THREE from "three";
 
@@ -218,7 +225,7 @@ function LandingPage() {
       />
       <SiteNavbar brandText="Orator" brandTo="/" showMenu={false} landingMenu>
         <nav className="landing-nav" aria-label="Account actions">
-          <Link to="/sign-up" className="landing-nav-cta orator-get-started" style={{ color: "#0a1a27" }}>
+          <Link to="/sign-up" className="landing-nav-cta orator-get-started orator-action-cta">
             Get Started
           </Link>
         </nav>
@@ -258,7 +265,7 @@ function LandingPage() {
       </section>
 
       <div className="orator-between-section-cta">
-        <Link to="/sign-up" className="landing-nav-cta">
+        <Link to="/sign-up" className="landing-nav-cta orator-action-cta">
           Start Practicing - It's Free
         </Link>
       </div>
@@ -276,6 +283,12 @@ function LandingPage() {
               Transform nerves into confidence. Practice speeches, pitches and presentations until
               you feel ready.
             </p>
+            <Link
+              to="/speaking-practice"
+              className="practice-overview-link orator-action-cta"
+            >
+              Explore Speaking practice
+            </Link>
           </article>
 
           <article className="landing-feature-card">
@@ -302,7 +315,7 @@ function LandingPage() {
             </p>
             <Link
               to="/telemarketing"
-              className="mt-4 inline-flex text-sm font-semibold text-sky-300 underline underline-offset-4 hover:text-sky-200"
+              className="practice-overview-link orator-action-cta"
             >
               Explore Telemarketing practice
             </Link>
@@ -514,7 +527,7 @@ function LandingPage() {
                   <li><CheckCircle2 className="h-4 w-4" /> Voice typing tools</li>
                   <li><CheckCircle2 className="h-4 w-4" /> Mobile and desktop access</li>
                 </ul>
-                <Link to="/billing" className="landing-nav-cta orator-pricing-button">
+                <Link to="/billing" className="landing-nav-cta orator-pricing-button orator-action-cta">
                   Choose Plan
                 </Link>
               </article>

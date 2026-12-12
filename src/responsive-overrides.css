@@ -738,8 +738,7 @@
   padding: clamp(1.35rem, 3.2vw, 2.15rem);
   border: 1px solid rgba(148, 198, 239, 0.24);
   border-radius: 0.6rem;
-  background:
-    linear-gradient(110deg, rgba(40, 77, 108, 0.46), rgba(13, 31, 49, 0.78) 72%),
+  background: linear-gradient(110deg, rgba(40, 77, 108, 0.46), rgba(13, 31, 49, 0.78) 72%),
     rgba(10, 24, 39, 0.82);
   box-shadow: inset 0 1px rgba(255, 255, 255, 0.08), 0 16px 38px rgba(0, 0, 0, 0.16);
   color: #dce7f2;
@@ -775,6 +774,42 @@
   color: #d0dce8;
   font-size: 1rem;
   line-height: 1.75;
+}
+.telemarketing-card-section .practice-overview-link {
+  display: flex;
+  width: 100%;
+  min-height: 2.8rem;
+  align-items: center;
+  justify-content: center;
+  gap: 0.75rem;
+  margin-top: 1.15rem;
+  padding: 0.7rem 0.85rem;
+  border: 1px solid rgba(123, 188, 255, 0.48);
+  border-radius: 0.4rem;
+  background: rgba(55, 131, 200, 0.14);
+  color: #c5e5ff;
+  font-size: 0.84rem;
+  font-weight: 700;
+  text-decoration: none;
+  transition: background-color 160ms ease, border-color 160ms ease, box-shadow 160ms ease;
+}
+.telemarketing-card-section .practice-overview-link svg {
+  flex: 0 0 auto;
+  color: #9bd6ff;
+  transition: transform 160ms ease;
+}
+.telemarketing-card-section .practice-overview-link:hover {
+  border-color: #83f0dd;
+  background: transparent;
+  color: #ffffff;
+  box-shadow: none;
+}
+.telemarketing-card-section .practice-overview-link:hover svg {
+  transform: translateX(3px);
+}
+.telemarketing-card-section .practice-overview-link:focus-visible {
+  outline: 2px solid #9bd6ff;
+  outline-offset: 3px;
 }
 .telemarketing-feedback-grid > div {
   display: grid;
@@ -1836,6 +1871,40 @@ section.orator-community-carousel > .orator-community-card {
 .orator-between-section-cta .landing-nav-cta {
   color: #0a1a27;
 }
+.landing-page .orator-action-cta {
+  border: 1px solid #83f0dd;
+  background: #83f0dd;
+  color: #07131f;
+  box-shadow: 0 5px 16px rgba(131, 240, 221, 0.16);
+  cursor: pointer;
+  text-decoration: none;
+  transition:
+    background-color 160ms ease,
+    border-color 160ms ease,
+    box-shadow 160ms ease,
+    color 160ms ease,
+    transform 160ms ease;
+}
+.landing-page .orator-action-cta:hover {
+  border-color: #83f0dd;
+  background: transparent;
+  color: #ffffff;
+  box-shadow: none;
+  filter: none;
+  transform: translateY(-2px);
+}
+.landing-page .orator-action-cta:active {
+  border-color: #83f0dd;
+  background: transparent;
+  color: #ffffff;
+  box-shadow: none;
+  filter: none;
+  transform: translateY(1px) scale(0.98);
+}
+.landing-page .orator-action-cta:focus-visible {
+  outline: 2px solid #b6fff1;
+  outline-offset: 3px;
+}
 @media (max-width: 640px) {
   .orator-between-section-cta {
     margin: 0.75rem auto 2rem;
@@ -2481,8 +2550,7 @@ section.orator-community-carousel > .orator-community-card {
   margin-top: 0.45rem;
   color: #83f0dd;
   font-size: 0.78rem;
-  text-decoration: underline;
-  text-underline-offset: 3px;
+  text-decoration: none;
 }
 .password-field .password-toggle {
   z-index: 2;
@@ -2695,6 +2763,49 @@ section.orator-community-carousel > .orator-community-card {
     transform: translateY(-1px);
   }
 }
+  .site-navbar .account-menu > a.orator-action-cta {
+    border: 1px solid #83f0dd;
+    background: #83f0dd;
+    color: #07131f;
+    box-shadow: 0 5px 16px rgba(131, 240, 221, 0.16);
+    transition:
+      background-color 160ms ease,
+      border-color 160ms ease,
+      box-shadow 160ms ease,
+      color 160ms ease,
+      transform 160ms ease;
+  }
+  .landing-page .orator-action-cta {
+    transition:
+      background-color 160ms ease,
+      border-color 160ms ease,
+      box-shadow 160ms ease,
+      color 160ms ease,
+      transform 160ms ease;
+  }
+  .landing-page .orator-action-cta:hover,
+  .site-navbar .account-menu > a.orator-action-cta:hover {
+    border-color: #83f0dd;
+    background: transparent;
+    color: #ffffff;
+    box-shadow: none;
+    filter: none;
+    transform: translateY(-2px);
+  }
+  .landing-page .orator-action-cta:active,
+  .site-navbar .account-menu > a.orator-action-cta:active {
+    border-color: #83f0dd;
+    background: transparent;
+    color: #ffffff;
+    box-shadow: none;
+    filter: none;
+    transform: translateY(1px) scale(0.98);
+  }
+  .landing-page .orator-action-cta:focus-visible,
+  .site-navbar .account-menu > a.orator-action-cta:focus-visible {
+    outline: 2px solid #b6fff1;
+    outline-offset: 3px;
+  }
 @keyframes orator-card-enter {
   from {
     opacity: 0;
