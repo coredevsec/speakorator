@@ -175,7 +175,7 @@ function RootComponent() {
   const pathname = useRouterState({
     select: (state) => state.location.pathname.replace(/\/+$/, "") || "/",
   });
-  const workspaceRoutes = ["/practice", "/telemarketing", "/saved-practices", "/settings", "/billing", "/voice-typing"];
+  const workspaceRoutes = ["/practice", "/saved-practices", "/settings", "/billing", "/voice-typing"];
 
   return (
     <QueryClientProvider client={queryClient}>
