@@ -200,9 +200,6 @@ function SiteFooter() {
             </Link>
             <div className="site-footer-brand-meta">
               <p>By Corenator</p>
-              <a href="mailto:support@corenator.com" className="site-footer-support-email">
-                Support
-              </a>
             </div>
           </div>
 
