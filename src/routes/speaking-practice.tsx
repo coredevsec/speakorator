@@ -101,8 +101,12 @@ function SpeakingPracticePage() {
           </article>
         </div>
 
+        <div className="workspace-start-actions mt-8">
+          <Link to="/sign-up" className="start-reading-button">
+            Create your free account
+          </Link>
+        </div>
         <p className="telemarketing-roleplay-note mt-3 text-center">
-          <Link to="/sign-up" className="practice-start-free-link">Start free</Link>{" "}
           An account is required to start a practice session. Live speech recognition also requires
           browser support and microphone permission.
         </p>

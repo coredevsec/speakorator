@@ -1883,20 +1883,17 @@ section.orator-community-carousel > .orator-community-card {
     border-color 160ms ease,
     box-shadow 160ms ease,
     color 160ms ease,
-    transform 160ms ease,
-    filter 160ms ease;
+    transform 160ms ease;
 }
-@media (hover: hover) {
-  .orator-action-cta:hover:not(:disabled) {
-    border-color: #83f0dd;
-    background: transparent;
-    color: #ffffff;
-    box-shadow: none;
-    filter: none;
-    transform: translateY(-2px);
-  }
+.landing-page .orator-action-cta:hover {
+  border-color: #83f0dd;
+  background: transparent;
+  color: #ffffff;
+  box-shadow: none;
+  filter: none;
+  transform: translateY(-2px);
 }
-.orator-action-cta:active:not(:disabled) {
+.landing-page .orator-action-cta:active {
   border-color: #83f0dd;
   background: transparent;
   color: #ffffff;
@@ -1904,65 +1901,1011 @@ section.orator-community-carousel > .orator-community-card {
   filter: none;
   transform: translateY(1px) scale(0.98);
 }
-.orator-action-cta:focus-visible {
+.landing-page .orator-action-cta:focus-visible {
   outline: 2px solid #b6fff1;
   outline-offset: 3px;
 }
-.auth-page .auth-submit.orator-action-cta {
-  display: inline-flex;
-  width: 100%;
-  align-items: center;
-  justify-content: center;
+@media (max-width: 640px) {
+  .orator-between-section-cta {
+    margin: 0.75rem auto 2rem;
+  }
 }
-.speaking-practice-page .workspace-start-actions,
-.telemarketing-public-page .workspace-start-actions {
-  display: flex;
-  width: 100%;
-  align-items: center;
-  justify-content: center;
-}
-.speaking-practice-page .workspace-start-actions .start-reading-button,
-.telemarketing-public-page .workspace-start-actions .start-reading-button {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  margin-inline: auto;
+.orator-language-feature-card {
+  display: grid;
+  width: min(100% - 2rem, 680px);
+  min-height: 0;
+  margin: 1.25rem auto 0;
+  grid-template-rows: auto 1fr auto;
+  place-items: center;
+  gap: 0;
+  padding: 0.4rem clamp(0.5rem, 1vw, 0.75rem);
+  overflow: hidden;
   text-align: center;
 }
-/* Practice overview card margins */
-.speaking-practice-page .practice-seo-content,
-.telemarketing-public-page .practice-seo-content {
-  margin-bottom: 2rem;
+.orator-language-feature-label {
+  justify-content: center;
+  margin: 0;
 }
-.speaking-practice-page .feature-step,
-.telemarketing-public-page .feature-step {
-  margin-bottom: 1rem;
+.orator-3d-globe {
+  position: relative;
+  display: grid;
+  width: min(68vw, 18rem);
+  aspect-ratio: 1;
+  place-items: center;
+  perspective: 700px;
 }
-.speaking-practice-page .mt-8.grid,
-.telemarketing-public-page .mt-8.grid {
-  margin-bottom: 1.5rem;
+.orator-3d-globe-sphere {
+  position: relative;
+  width: 82%;
+  aspect-ratio: 1;
+  overflow: hidden;
+  border: 1px solid #97c1d680;
+  border-radius: 50%;
+  background:
+    radial-gradient(circle at 34% 28%, #6ea3b8 0 8%, transparent 9%),
+    radial-gradient(circle at 62% 58%, #2e6d84 0 24%, transparent 25%),
+    radial-gradient(circle at 50% 50%, #3f8299 0 52%, #1b4d61 78%, #091727 100%);
+  box-shadow:
+    inset -28px -14px 42px rgba(2, 12, 18, 0.75),
+    inset 18px 10px 28px rgba(164, 220, 230, 0.18),
+    0 18px 38px rgba(2, 12, 18, 0.55);
+  animation: orator-globe-turn 18s linear infinite;
 }
-.telemarketing-public-page .practice-mode-explainer {
-  margin-bottom: 1.5rem;
+.orator-3d-globe-sphere::before,
+.orator-3d-globe-sphere::after {
+  content: "";
+  position: absolute;
+  inset: 8%;
+  border: 1px solid rgba(191, 208, 230, 0.18);
+  border-radius: 50%;
+  transform: scaleX(0.48);
+}
+.orator-3d-globe-sphere::after {
+  transform: scaleY(0.48);
+}
+.orator-globe-land,
+.orator-globe-continent,
+.orator-globe-cloud {
+  position: absolute;
+  display: block;
+}
+.orator-globe-land-one {
+  width: 34%;
+  height: 24%;
+  left: 13%;
+  top: 24%;
+  border-radius: 62% 38% 55% 45%;
+  background: #4e8a63;
+  transform: rotate(-12deg);
+  box-shadow: 22px 25px 0 #5f986c, 5px 52px 0 #3f7957;
+}
+.orator-globe-land-two {
+  width: 28%;
+  height: 38%;
+  right: 13%;
+  top: 26%;
+  border-radius: 48% 52% 38% 62%;
+  background: #567f59;
+  transform: rotate(18deg);
+  box-shadow: -18px 48px 0 #4a7653;
+}
+.orator-globe-land-three {
+  width: 20%;
+  height: 14%;
+  left: 43%;
+  bottom: 12%;
+  border-radius: 60% 40%;
+  background: #5d9468;
+}
+.orator-globe-continent-one {
+  width: 18%;
+  height: 11%;
+  left: 21%;
+  top: 51%;
+  border-radius: 50%;
+  background: #d1c58d;
+  transform: rotate(8deg);
+}
+.orator-globe-continent-two {
+  width: 14%;
+  height: 8%;
+  right: 22%;
+  bottom: 23%;
+  border-radius: 50%;
+  background: #bdb47f;
+  transform: rotate(-22deg);
+}
+.orator-globe-continent-three {
+  width: 12%;
+  height: 7%;
+  left: 48%;
+  top: 18%;
+  border-radius: 50%;
+  background: #6b9c6f;
+}
+.orator-globe-cloud {
+  height: 4%;
+  border-radius: 999px;
+  background: rgba(226, 244, 244, 0.42);
+  filter: blur(1px);
+}
+.orator-globe-cloud-one {
+  width: 42%;
+  left: 8%;
+  top: 38%;
+}
+.orator-globe-cloud-two {
+  width: 34%;
+  right: 4%;
+  top: 62%;
+}
+.orator-globe-shadow {
+  position: absolute;
+  bottom: 4%;
+  width: 70%;
+  height: 8%;
+  border-radius: 50%;
+  background: rgba(2, 12, 18, 0.45);
+  filter: blur(8px);
+}
+.orator-language-feature-copy {
+  text-align: center;
+}
+.orator-language-feature-copy h2,
+.orator-language-feature-copy p {
+  margin-inline: auto;
+}
+.orator-practice-benefits {
+  display: grid;
+  width: min(100% - 2rem, 1104px);
+  margin: 1.15rem auto 0.25rem;
+  padding: 0.9rem 0;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  align-items: center;
+  gap: 0.75rem;
+  border-top: 1px solid #97c1d633;
+  border-bottom: 1px solid #97c1d633;
+  list-style: none;
+  text-align: center;
+}
+.orator-practice-benefits li {
+  min-width: 0;
+  color: #dfeaf7;
+  font-size: 0.82rem;
+  line-height: 1.4;
+}
+.orator-3d-globe {
+  perspective: 900px;
+  width: min(84vw, 26rem);
+  transform-style: preserve-3d;
+}
+.orator-earth-sphere {
+  position: relative;
+  z-index: 1;
+  width: 82%;
+  aspect-ratio: 1;
+  overflow: hidden;
+  border: 1px solid rgba(168, 239, 255, 0.72);
+  border-radius: 50%;
+  cursor: grab;
+  touch-action: pan-y;
+  user-select: none;
+  -webkit-user-select: none;
+  background: #12618e;
+  box-shadow:
+    inset -26px -10px 38px rgba(2, 12, 18, 0.58),
+    inset 12px 8px 24px rgba(220, 249, 255, 0.18),
+    0 16px 34px rgba(2, 12, 18, 0.38);
+}
+.orator-earth-sphere:active {
+  cursor: grabbing;
+}
+.orator-earth-sphere::after {
+  position: absolute;
+  z-index: 2;
+  inset: 0;
+  border-radius: inherit;
+  background: radial-gradient(ellipse at 32% 28%, rgba(245, 255, 255, 0.2), transparent 48%),
+    linear-gradient(90deg, transparent 48%, rgba(1, 13, 30, 0.12) 72%, rgba(1, 13, 30, 0.56));
+  content: "";
+  pointer-events: none;
+}
+.orator-earth-texture {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transform-origin: 50% 50%;
+  pointer-events: none;
+  user-select: none;
+}
+.orator-globe-shadow {
+  z-index: 0;
+}
+.orator-globe-tags {
+  position: absolute;
+  z-index: 3;
+  top: 50%;
+  display: flex;
+  flex-direction: column;
+  gap: 0.55rem;
+  transform: translateY(-50%);
+}
+.orator-globe-tags-left { left: -12%; }
+.orator-globe-tags-right { right: -12%; }
+.orator-globe-tag {
+  display: inline-flex;
+  min-width: 3.2rem;
+  align-items: center;
+  gap: 0.35rem;
+  padding: 0.32rem 0.45rem;
+  border: 1px solid #97c1d64d;
+  border-radius: 999px;
+  background: rgba(9, 23, 39, 0.9);
+  color: #dfeaf7;
+  font-size: 0.68rem;
+  font-weight: 700;
+  box-shadow: 0 4px 12px rgba(2, 12, 18, 0.25);
+}
+.orator-globe-tag i {
+  display: block;
+  width: 1.05rem;
+  height: 0.7rem;
+  flex: 0 0 1.05rem;
+  overflow: hidden;
+  border-radius: 2px;
+  box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.2);
+}
+.orator-flag-us {
+  background: repeating-linear-gradient(to bottom, #c94343 0 8%, #fff 8% 16%);
+}
+.orator-flag-es {
+  background: linear-gradient(to bottom, #bd3036 0 25%, #f5cf54 25% 75%, #bd3036 75%);
+}
+.orator-flag-fr {
+  background: linear-gradient(to right, #3156a4 0 33%, #fff 33% 66%, #d84343 66%);
+}
+.orator-flag-de {
+  background: linear-gradient(to bottom, #202020 0 33%, #c83d3d 33% 66%, #e5bf53 66%);
+}
+.orator-flag-br {
+  background: radial-gradient(circle, #2e69ac 0 22%, transparent 24%), #4b9b58;
 }
 @media (max-width: 640px) {
-  .speaking-practice-page .practice-seo-content,
-  .telemarketing-public-page .practice-seo-content {
-    margin-bottom: 1.25rem;
+  .orator-3d-globe {
+    width: min(82vw, 22rem);
   }
-  .speaking-practice-page .feature-step,
-  .telemarketing-public-page .feature-step {
-    margin-bottom: 0.75rem;
+  .orator-globe-tags-left { left: 0; }
+  .orator-globe-tags-right { right: 0; }
+  .orator-globe-tag { min-width: 2.85rem; padding: 0.28rem 0.35rem; }
+}
+@media (max-width: 640px) {
+  .orator-practice-benefits {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.65rem 0.5rem;
+    padding: 0.8rem 0.25rem;
+    font-size: 0.78rem;
   }
 }
-.practice-start-free-link {
+@media (prefers-reduced-motion: reduce) {
+  .orator-earth-texture {
+    animation: none;
+  }
+}
+@keyframes orator-globe-turn {
+  0% { transform: rotateY(-8deg) rotateZ(-2deg); }
+  50% { transform: rotateY(8deg) rotateZ(2deg); }
+  100% { transform: rotateY(-8deg) rotateZ(-2deg); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .orator-3d-globe-sphere {
+    animation: none;
+  }
+}
+.about-secondary-cta-visible {
+  min-height: 2.35rem;
+  align-items: center;
+  justify-content: center;
+  padding: 0.55rem 0.9rem;
+  border: 1px solid #83f0dd;
+  border-radius: 0.45rem;
+  background: #163149;
+  color: #f3f7fc;
+  font-weight: 600;
+}
+.about-story-image {
+  overflow: hidden;
+}
+.about-story-image img {
+  width: 100%;
+  height: 100%;
+  min-height: 20rem;
+  display: block;
+  object-fit: cover;
+}
+@media (max-width: 640px) {
+  .about-story-image,
+  .about-story-image img {
+    min-height: 14rem;
+  }
+}
+.about-story-row {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+.about-story-image {
+  width: 100%;
+  max-width: none;
+  min-height: 20rem;
+  margin-inline: auto;
+}
+.about-story-image img {
+  min-height: 20rem;
+  max-height: none;
+  object-fit: cover;
+  border: 1px solid rgba(131, 240, 221, 0.22);
+  border-radius: 0.65rem;
+  box-shadow: 0 18px 42px rgba(0, 0, 0, 0.28), 0 0 0 1px rgba(7, 19, 31, 0.7);
+  transition: transform 420ms cubic-bezier(0.22, 1, 0.36, 1), box-shadow 260ms ease;
+}
+.about-story-row:hover .about-story-image img {
+  transform: scale(1.025);
+  box-shadow: 0 24px 52px rgba(0, 0, 0, 0.36), 0 0 0 1px rgba(131, 240, 221, 0.4);
+}
+.about-story-copy .practice-kicker {
+  margin-bottom: 0.7rem;
   color: #83f0dd;
-  font-weight: 700;
-  text-decoration: underline;
-  text-decoration-thickness: 1px;
-  text-underline-offset: 0.2em;
 }
-.practice-start-free-link:hover,
-.practice-start-free-link:focus-visible {
-  color: #b6fff1;
+.about-story-copy h2 {
+  margin: 0 0 1rem;
+  color: #f3f7fc;
+  font-family: var(--font-display);
+  font-size: clamp(1.85rem, 3vw, 2.45rem);
+  font-weight: 600;
+  line-height: 1.15;
+}
+.about-story-copy p:last-child {
+  margin: 0 auto;
+  color: #c2d0df;
+  font-size: 1rem;
+  line-height: 1.85;
+}
+@media (max-width: 640px) {
+  .about-story-row {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .about-story-image {
+    max-width: none;
+    min-height: 14rem;
+  }
+  .about-story-image img {
+    min-height: 14rem;
+    max-height: none;
+  }
+  .about-story-copy h2 {
+    font-size: 1.8rem;
+  }
+  .about-story-copy p:last-child {
+    font-size: 0.96rem;
+    line-height: 1.75;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .about-story-image img,
+  .about-story-row:hover .about-story-image img {
+    transition: none;
+    transform: none;
+  }
+}
+.orator-earth-globe-container {
+  width: min(72vw, 20rem);
+  height: min(72vw, 20rem);
+  display: grid;
+  place-items: center;
+}
+.orator-earth-globe-container canvas {
+  width: 100% !important;
+  height: 100% !important;
+  display: block;
+  cursor: grab;
+  touch-action: pan-y;
+}
+.orator-earth-globe-container canvas:active {
+  cursor: grabbing;
+}
+.orator-blog-page,
+.orator-support-page {
+  width: min(100% - 2rem, 1104px);
+  margin-inline: auto;
+  padding: clamp(3rem, 7vw, 5.5rem) 0;
+}
+.orator-blog-heading,
+.orator-support-heading {
+  margin-bottom: 2rem;
+  text-align: center;
+}
+.orator-blog-heading .practice-kicker,
+.orator-support-heading .practice-kicker {
+  justify-content: center;
+}
+.orator-blog-heading h1,
+.orator-support-heading h1 {
+  margin: 0.75rem 0 0.75rem;
+  color: #f3f7fc;
+  font-family: var(--font-display);
+}
+.orator-blog-heading > p:last-child,
+.orator-support-heading > p:last-child {
+  max-width: 42rem;
+  margin-inline: auto;
+  color: #bfd0e6;
+}
+.orator-blog-grid,
+.orator-support-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1.2rem;
+}
+.orator-support-grid {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+.orator-blog-card,
+.orator-support-card {
+  min-height: 14rem;
+}
+.orator-blog-card .practice-kicker,
+.orator-support-card .practice-kicker {
+  justify-content: flex-start;
+}
+.orator-blog-card h2,
+.orator-support-card h2,
+.orator-support-faq h2 {
+  margin-top: 0.75rem;
+}
+.orator-blog-read-link,
+.orator-blog-back-link,
+.orator-support-faq a {
+  color: #83f0dd;
+  text-underline-offset: 3px;
+}
+.orator-blog-read-link {
+  display: inline-flex;
+  gap: 0.35rem;
+  margin-top: 0.9rem;
+  font-weight: 600;
+}
+.orator-blog-articles {
+  max-width: 760px;
+  margin: 3rem auto 0;
+}
+.orator-blog-article {
+  padding: 2rem 0;
+  border-top: 1px solid rgba(148, 163, 184, 0.24);
+  scroll-margin-top: 6rem;
+  color: #dfeaf7;
+}
+.orator-blog-article h2 {
+  margin: 0.6rem 0 0.9rem;
+  color: #f3f7fc;
+  font-family: var(--font-display);
+}
+.orator-blog-article p,
+.orator-blog-article li {
+  line-height: 1.75;
+}
+.orator-blog-article ol {
+  display: grid;
+  gap: 0.65rem;
+  padding-left: 1.4rem;
+}
+.orator-blog-back-link {
+  display: inline-block;
+  margin-top: 0.25rem;
+}
+.orator-blog-cta {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1rem;
+  margin-top: 2.5rem;
+  text-align: center;
+}
+.orator-support-faq {
+  width: min(100%, 1104px);
+  margin: 1.2rem auto 0;
+}
+.orator-support-faq ul {
+  display: grid;
+  gap: 0.55rem;
+  margin: 1rem 0;
+  padding-left: 1.2rem;
+  color: #dfeaf7;
+}
+.orator-support-guides {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1.2rem;
+  margin-top: 1.2rem;
+}
+.orator-support-faq ol {
+  display: grid;
+  gap: 0.65rem;
+  margin: 1rem 0;
+  padding-left: 1.35rem;
+  color: #dfeaf7;
+  line-height: 1.65;
+}
+.orator-support-privacy-note {
+  color: #bfd0e6;
+  line-height: 1.65;
+}
+.orator-support-button {
+  display: inline-flex;
+  width: 100%;
+  justify-content: center;
+  margin-top: auto;
+  color: #0a1a27;
+  text-align: center;
+}
+.orator-status-page {
+  width: min(100% - 2rem, 920px);
+  margin-inline: auto;
+  padding: clamp(3rem, 7vw, 5.5rem) 0;
+  color: #dfeaf7;
+}
+.orator-status-heading {
+  margin-bottom: 2rem;
+  text-align: center;
+}
+.orator-status-heading .practice-kicker {
+  justify-content: center;
+}
+.orator-status-heading h1 {
+  margin: 0.75rem 0;
+  color: #f3f7fc;
+  font-family: var(--font-display);
+}
+.orator-status-heading > p:last-child {
+  color: #bfd0e6;
+}
+.orator-status-notice {
+  display: flex;
+  align-items: flex-start;
+  gap: 1rem;
+  padding: 1.25rem;
+  border: 1px solid rgba(255, 211, 111, 0.38);
+  border-radius: 6px;
+  background: rgba(255, 211, 111, 0.07);
+}
+.orator-status-indicator {
+  flex: 0 0 auto;
+  width: 0.7rem;
+  height: 0.7rem;
+  margin-top: 0.35rem;
+  border-radius: 50%;
+  background: #ffd36f;
+}
+.orator-status-notice h2,
+.orator-status-services h2,
+.orator-status-updates h2 {
+  margin: 0;
+  color: #f3f7fc;
+  font-family: var(--font-display);
+  font-size: 1.2rem;
+}
+.orator-status-notice p,
+.orator-status-updates p {
+  margin: 0.5rem 0 0;
+  line-height: 1.7;
+}
+.orator-status-services,
+.orator-status-updates {
+  margin-top: 2rem;
+}
+.orator-status-services ul {
+  margin: 1rem 0 0;
+  padding: 0;
+  border-top: 1px solid rgba(148, 163, 184, 0.24);
+  list-style: none;
+}
+.orator-status-services li {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1rem;
+  padding: 1rem 0;
+  border-bottom: 1px solid rgba(148, 163, 184, 0.24);
+}
+.orator-status-services h3 {
+  margin: 0;
+  color: #f3f7fc;
+  font-size: 1rem;
+}
+.orator-status-services li p {
+  margin: 0.35rem 0 0;
+  color: #bfd0e6;
+  line-height: 1.55;
+}
+.orator-status-unmonitored {
+  flex: 0 0 auto;
+  color: #ffd36f;
+  font-size: 0.85rem;
+}
+.orator-status-updates a {
+  color: #83f0dd;
+  text-underline-offset: 3px;
+}
+@media (max-width: 640px) {
+  .orator-blog-grid,
+  .orator-support-grid,
+  .orator-support-guides {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .orator-blog-card,
+  .orator-support-card {
+    min-height: 0;
+  }
+}
+.site-footer-support-email {
+  display: inline-block;
+  margin-top: 0.45rem;
+  color: #83f0dd;
+  font-size: 0.78rem;
+  text-decoration: none;
+}
+.password-field .password-toggle {
+  z-index: 2;
+  top: 0;
+  right: 0.35rem;
+  bottom: 0;
+  width: 2.75rem;
+  height: 100%;
+  min-width: 0;
+  min-height: 0;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  transform: none;
+  cursor: pointer;
+  touch-action: manipulation;
+}
+.password-field .password-toggle:focus-visible {
+  outline: 2px solid #83f0dd;
+  outline-offset: 1px;
+}
+.landing-page .landing-feature-card.orator-pricing-card.orator-pricing-popular {
+  z-index: 2;
+  animation:
+    orator-monthly-card-arrive 620ms cubic-bezier(0.22, 1, 0.36, 1) both,
+    orator-monthly-card-float 3.6s ease-in-out 620ms infinite;
+}
+@keyframes orator-monthly-card-arrive {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+@keyframes orator-monthly-card-float {
+  0%, 100% {
+    translate: 0 -0.75rem;
+    scale: 1.04;
+    box-shadow: 0 0 0 1px rgba(131, 240, 221, 0.42), 0 12px 30px rgba(15, 35, 50, 0.18);
+  }
+  50% {
+    translate: 0 -1.05rem;
+    scale: 1.06;
+    box-shadow: 0 0 0 2px rgba(131, 240, 221, 0.72), 0 18px 40px rgba(131, 240, 221, 0.17);
+  }
+}
+@keyframes orator-monthly-card-float-mobile {
+  0%, 100% {
+    translate: 0 -0.3rem;
+    scale: 1.01;
+    box-shadow: 0 0 0 1px rgba(131, 240, 221, 0.42), 0 10px 26px rgba(15, 35, 50, 0.18);
+  }
+  50% {
+    translate: 0 -0.55rem;
+    scale: 1.025;
+    box-shadow: 0 0 0 2px rgba(131, 240, 221, 0.72), 0 14px 30px rgba(131, 240, 221, 0.14);
+  }
+}
+@media (max-width: 640px) {
+  .landing-page .landing-feature-card.orator-pricing-card.orator-pricing-popular {
+    animation:
+      orator-monthly-card-arrive 620ms cubic-bezier(0.22, 1, 0.36, 1) both,
+      orator-monthly-card-float-mobile 3.6s ease-in-out 620ms infinite;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .landing-page .landing-feature-card.orator-pricing-card.orator-pricing-popular {
+    animation: none;
+    opacity: 1;
+    translate: 0 -0.5rem;
+    scale: 1.03;
+  }
+}
+.landing-page .landing-feature-card:not(.orator-community-card),
+.landing-page .about-story-row,
+.landing-page .orator-blog-article,
+.landing-page .orator-status-services li,
+.legal-page .legal-card,
+.auth-page .auth-content,
+.auth-page .auth-panel,
+.account-page .account-page-content,
+.account-page .membership-hero-preview,
+.account-page .membership-benefit-grid > article,
+.account-page .membership-plans-section,
+.account-page .saved-practice-card,
+.account-page .settings-card,
+.account-page .empty-account-state,
+.practice-page,
+.voice-typing-page {
+  animation: orator-card-enter 640ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+.landing-page .landing-feature-card,
+.landing-page .about-story-row,
+.landing-page .orator-blog-article,
+.landing-page .orator-status-services li,
+.legal-page .legal-card,
+.auth-page .auth-content,
+.auth-page .auth-panel,
+.account-page .account-page-content,
+.account-page .membership-hero-preview,
+.account-page .membership-benefit-grid > article,
+.account-page .membership-plans-section,
+.account-page .saved-practice-card,
+.account-page .settings-card,
+.account-page .empty-account-state,
+.practice-page,
+.voice-typing-page {
+  transition:
+    transform 220ms cubic-bezier(0.22, 1, 0.36, 1),
+    border-color 220ms ease,
+    box-shadow 220ms ease;
+}
+.landing-page .landing-feature-grid > :nth-child(2),
+.landing-page .orator-support-grid > :nth-child(2),
+.landing-page .orator-support-guides > :nth-child(2),
+.landing-page .about-story > :nth-child(2),
+.landing-page .orator-status-services li:nth-child(2),
+.account-page .membership-benefit-grid > :nth-child(2) {
+  animation-delay: 90ms;
+}
+.landing-page .landing-feature-grid > :nth-child(3),
+.landing-page .about-story > :nth-child(3),
+.landing-page .orator-status-services li:nth-child(3),
+.account-page .membership-benefit-grid > :nth-child(3) {
+  animation-delay: 180ms;
+}
+.landing-page .landing-feature-grid > :nth-child(4),
+.landing-page .about-story > :nth-child(4),
+.landing-page .orator-status-services li:nth-child(4),
+.account-page .membership-benefit-grid > :nth-child(4) {
+  animation-delay: 270ms;
+}
+.landing-page .landing-feature-grid > :nth-child(5),
+.landing-page .landing-feature-grid > :nth-child(6) {
+  animation-delay: 360ms;
+}
+.landing-page .orator-blog-articles > :nth-child(2) { animation-delay: 90ms; }
+.landing-page .orator-blog-articles > :nth-child(3) { animation-delay: 180ms; }
+.landing-page .orator-blog-articles > :nth-child(4) { animation-delay: 270ms; }
+.landing-page .orator-blog-articles > :nth-child(5) { animation-delay: 360ms; }
+.landing-page .orator-blog-articles > :nth-child(6) { animation-delay: 450ms; }
+.landing-page .landing-nav-cta,
+.landing-page .about-secondary-cta-visible,
+.landing-page button,
+.legal-page .legal-back,
+.auth-page button,
+.auth-page .auth-submit,
+.account-page button,
+.practice-page button,
+.voice-typing-page button {
+  transition:
+    transform 180ms cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 180ms ease,
+    filter 180ms ease;
+}
+.landing-page .landing-nav-cta,
+.landing-page .about-secondary-cta-visible,
+.auth-page button,
+.auth-page .auth-submit {
+  animation: orator-action-enter 480ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+.landing-page .landing-nav-cta:active,
+.landing-page .about-secondary-cta-visible:active,
+.landing-page button:active,
+.auth-page button:active,
+.auth-page .auth-submit:active,
+.account-page button:active,
+.practice-page button:active,
+.voice-typing-page button:active {
+  transform: translateY(1px) scale(0.97);
+}
+.auth-page .password-field .password-toggle:active {
+  transform: none;
+}
+.landing-page .landing-nav-cta:focus-visible,
+.landing-page .about-secondary-cta-visible:focus-visible,
+.landing-page button:focus-visible,
+.legal-page .legal-back:focus-visible {
+  outline: 2px solid #83f0dd;
+  outline-offset: 4px;
+}
+.site-footer a {
+  transition: color 180ms ease, transform 180ms ease, opacity 180ms ease;
+}
+@media (hover: hover) {
+  .landing-page .landing-feature-card:hover,
+  .landing-page .about-story-row:hover,
+  .landing-page .orator-blog-article:hover,
+  .landing-page .orator-status-services li:hover,
+  .legal-page .legal-card:hover,
+  .auth-page .auth-panel:hover,
+  .auth-page .auth-session-card:hover,
+  .account-page .saved-practice-card:hover,
+  .account-page .settings-card:hover,
+  .account-page .membership-benefit-grid > article:hover,
+  .account-page .membership-hero-preview:hover {
+    transform: translateY(-5px);
+    border-color: rgba(131, 240, 221, 0.65);
+  }
+  .landing-page .landing-nav-cta:hover,
+  .landing-page .about-secondary-cta-visible:hover,
+  .landing-page button:hover,
+  .legal-page .legal-back:hover,
+  .auth-page button:not(:disabled):hover,
+  .auth-page .auth-submit:hover,
+  .account-page button:not(:disabled):hover,
+  .practice-page button:not(:disabled):hover,
+  .voice-typing-page button:not(:disabled):hover {
+    transform: translateY(-2px);
+    filter: brightness(1.08);
+  }
+  .site-footer a:hover {
+    transform: translateY(-1px);
+  }
+}
+  .site-navbar .account-menu > a.orator-action-cta {
+    border: 1px solid #83f0dd;
+    background: #83f0dd;
+    color: #07131f;
+    box-shadow: 0 5px 16px rgba(131, 240, 221, 0.16);
+    transition:
+      background-color 160ms ease,
+      border-color 160ms ease,
+      box-shadow 160ms ease,
+      color 160ms ease,
+      transform 160ms ease;
+  }
+  .landing-page .orator-action-cta {
+    transition:
+      background-color 160ms ease,
+      border-color 160ms ease,
+      box-shadow 160ms ease,
+      color 160ms ease,
+      transform 160ms ease;
+  }
+  .landing-page .orator-action-cta:hover,
+  .site-navbar .account-menu > a.orator-action-cta:hover {
+    border-color: #83f0dd;
+    background: transparent;
+    color: #ffffff;
+    box-shadow: none;
+    filter: none;
+    transform: translateY(-2px);
+  }
+  .landing-page .orator-action-cta:active,
+  .site-navbar .account-menu > a.orator-action-cta:active {
+    border-color: #83f0dd;
+    background: transparent;
+    color: #ffffff;
+    box-shadow: none;
+    filter: none;
+    transform: translateY(1px) scale(0.98);
+  }
+  .landing-page .orator-action-cta:focus-visible,
+  .site-navbar .account-menu > a.orator-action-cta:focus-visible {
+    outline: 2px solid #b6fff1;
+    outline-offset: 3px;
+  }
+@keyframes orator-card-enter {
+  from {
+    opacity: 0;
+    translate: 0 22px;
+    scale: 0.985;
+  }
+  to {
+    opacity: 1;
+    translate: 0 0;
+    scale: 1;
+  }
+}
+@keyframes orator-action-enter {
+  from {
+    opacity: 0;
+    translate: 0 10px;
+  }
+  to {
+    opacity: 1;
+    translate: 0 0;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .landing-page .landing-feature-card:not(.orator-community-card),
+  .landing-page .landing-feature-card:hover,
+  .landing-page .about-story-row,
+  .landing-page .about-story-row:hover,
+  .landing-page .orator-blog-article,
+  .landing-page .orator-blog-article:hover,
+  .landing-page .orator-status-services li,
+  .landing-page .orator-status-services li:hover,
+  .legal-page .legal-card,
+  .legal-page .legal-card:hover,
+  .auth-page .auth-content,
+  .auth-page .auth-panel,
+  .auth-page .auth-panel:hover,
+  .auth-page .auth-session-card:hover,
+  .account-page .account-page-content,
+  .account-page .membership-hero-preview,
+  .account-page .membership-hero-preview:hover,
+  .account-page .membership-benefit-grid > article,
+  .account-page .membership-benefit-grid > article:hover,
+  .account-page .membership-plans-section,
+  .account-page .saved-practice-card,
+  .account-page .saved-practice-card:hover,
+  .account-page .settings-card,
+  .account-page .settings-card:hover,
+  .account-page .empty-account-state,
+  .practice-page,
+  .voice-typing-page,
+  .landing-page .landing-nav-cta,
+  .landing-page .landing-nav-cta:hover,
+  .landing-page .landing-nav-cta:active,
+  .landing-page .about-secondary-cta-visible,
+  .landing-page .about-secondary-cta-visible:hover,
+  .landing-page .about-secondary-cta-visible:active,
+  .landing-page button,
+  .landing-page button:hover,
+  .landing-page button:active,
+  .auth-page button,
+  .auth-page button:hover,
+  .auth-page button:active,
+  .auth-page .auth-submit,
+  .auth-page .auth-submit:hover,
+  .auth-page .auth-submit:active,
+  .account-page button,
+  .account-page button:hover,
+  .account-page button:active,
+  .practice-page button,
+  .practice-page button:hover,
+  .practice-page button:active,
+  .voice-typing-page button,
+  .voice-typing-page button:hover,
+  .voice-typing-page button:active,
+  .legal-page .legal-back,
+  .legal-page .legal-back:hover,
+  .site-footer a,
+  .site-footer a:hover {
+    animation: none;
+    transition: none;
+    transform: none;
+    translate: none;
+    scale: 1;
+  }
+  .landing-page .landing-feature-card,
+  .landing-page .about-story-row,
+  .landing-page .orator-blog-article,
+  .landing-page .orator-status-services li,
+  .legal-page .legal-card,
+  .auth-page .auth-content,
+  .auth-page .auth-panel,
+  .account-page .account-page-content,
+  .account-page .membership-hero-preview,
+  .account-page .membership-benefit-grid > article,
+  .account-page .membership-plans-section,
+  .account-page .saved-practice-card,
+  .account-page .settings-card,
+  .account-page .empty-account-state,
+  .practice-page,
+  .voice-typing-page {
+    opacity: 1;
+  }
 }

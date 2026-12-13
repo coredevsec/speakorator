@@ -287,7 +287,7 @@ function LandingPage() {
               to="/speaking-practice"
               className="practice-overview-link orator-action-cta"
             >
-              Explore practice
+              Explore Speaking practice
             </Link>
           </article>
 
@@ -317,7 +317,7 @@ function LandingPage() {
               to="/telemarketing"
               className="practice-overview-link orator-action-cta"
             >
-              Explore practice
+              Explore Telemarketing practice
             </Link>
           </article>
         </div>
