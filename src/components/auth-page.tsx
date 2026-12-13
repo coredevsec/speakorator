@@ -652,7 +652,7 @@ export function AuthPage({ mode }: AuthPageProps) {
                 )}
                 {(!isSignUp && !recoveryMode && showPasswordField) ||
                 ((isSignUp || recoveryMode) && showConfirmPasswordField) ? (
-                  <button type="submit" className="auth-submit" disabled={loading}>
+                  <button type="submit" className="auth-submit orator-action-cta" disabled={loading}>
                     {loading && <LoaderCircle className="h-4 w-4 animate-spin" />}
                     {loading
                       ? "Please wait"
