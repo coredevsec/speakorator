@@ -218,7 +218,15 @@ function LandingPage() {
   }, [navigate]);
 
   return (
-    <main className="landing-page">
+    <main className="landing-page landing-home-page">
+      <div className="landing-background-carousel" aria-hidden="true">
+        <div className="landing-background-track">
+          <img src="/landing-background/public-speaker.jpg" alt="" />
+          <img src="/landing-background/content-creator.jpg" alt="" />
+          <img src="/landing-background/public-speaker.jpg" alt="" />
+          <img src="/landing-background/content-creator.jpg" alt="" />
+        </div>
+      </div>
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(homeStructuredData) }}
@@ -232,6 +240,14 @@ function LandingPage() {
       </SiteNavbar>
 
       <section className="landing-hero">
+        <div className="landing-hero-background-carousel" aria-hidden="true">
+          <div className="landing-hero-background-track">
+            <img src="/landing-background/public-speaker.jpg" alt="" />
+            <img src="/landing-background/content-creator.jpg" alt="" />
+            <img src="/landing-background/public-speaker.jpg" alt="" />
+            <img src="/landing-background/content-creator.jpg" alt="" />
+          </div>
+        </div>
         <div className="landing-hero-copy">
           <span className="practice-kicker">SPEAKING CONFIDENCE</span>
           <h1 className="hero-headline-animate">Speak more clearly. Feel more ready.</h1>

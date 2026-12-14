@@ -2250,3 +2250,104 @@ section.orator-community-carousel > .orator-community-card {
 .telemarketing-card-section .practice-overview-text-link:focus-visible {
   color: #b6fff1;
 }
+.landing-home-page {
+  position: relative;
+  isolation: isolate;
+  background-image: none;
+}
+.landing-background-carousel {
+  position: fixed;
+  z-index: -1;
+  inset: 0;
+  overflow: hidden;
+  background: #0a1a27;
+  pointer-events: none;
+}
+.landing-background-track,
+.landing-hero-background-track {
+  display: flex;
+  width: 400%;
+  height: 100%;
+  animation: landing-background-swipe 48s linear infinite;
+  will-change: transform;
+}
+.landing-background-track img,
+.landing-hero-background-track img {
+  display: block;
+  width: 25%;
+  height: 100%;
+  max-width: none;
+  flex: 0 0 25%;
+  object-fit: cover;
+}
+.landing-background-track img {
+  filter: blur(7px) brightness(0.38) saturate(0.78);
+  transform: scale(1.04);
+}
+.landing-background-carousel::after {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, rgba(5, 15, 23, 0.18), rgba(5, 15, 23, 0.48));
+  content: "";
+}
+.landing-hero {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  min-height: min(74vh, 46rem);
+  align-content: center;
+}
+.landing-hero-background-carousel {
+  position: absolute;
+  z-index: 0;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+.landing-hero-background-carousel::after {
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(90deg, rgba(5, 15, 23, 0.58), rgba(5, 15, 23, 0.34) 55%, rgba(5, 15, 23, 0.48)),
+    linear-gradient(0deg, #0a1a27 0%, transparent 25%, rgba(5, 15, 23, 0.18) 100%);
+  content: "";
+}
+.landing-hero-copy {
+  position: relative;
+  z-index: 1;
+  isolation: isolate;
+}
+.landing-hero-copy::before {
+  position: absolute;
+  z-index: -1;
+  inset: -2rem -5vw;
+  background: rgba(5, 15, 23, 0.24);
+  backdrop-filter: blur(9px);
+  -webkit-backdrop-filter: blur(9px);
+  content: "";
+  mask-image: radial-gradient(ellipse at center, #000 0%, #000 42%, transparent 78%);
+  pointer-events: none;
+}
+@keyframes landing-background-swipe {
+  to { transform: translateX(-50%); }
+}
+@media (max-width: 640px) {
+  .landing-hero {
+    min-height: min(72svh, 42rem);
+  }
+  .landing-hero-background-carousel::after {
+    background:
+      linear-gradient(180deg, rgba(5, 15, 23, 0.38), rgba(5, 15, 23, 0.5)),
+      linear-gradient(0deg, #0a1a27 0%, transparent 22%, rgba(5, 15, 23, 0.2) 100%);
+  }
+  .landing-hero-copy::before {
+    inset: -1.5rem -1rem;
+    mask-image: radial-gradient(ellipse at center, #000 0%, #000 50%, transparent 88%);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .landing-background-track,
+  .landing-hero-background-track {
+    animation: none;
+  }
+}
