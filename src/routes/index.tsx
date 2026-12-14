@@ -99,7 +99,7 @@ const homeStructuredData = {
 function LandingPage() {
   const navigate = useNavigate();
   const previewWords =
-    "Good communication grows through practice, patience, and a steady voice.".split(" ");
+    "Good communication grows through practice, patience, and a steady voice. Each rehearsal builds clarity, confidence, and connection.".split(" ");
   const [activePreviewWord, setActivePreviewWord] = useState(0);
   const communityQuotes = [
     {
@@ -380,7 +380,7 @@ function LandingPage() {
       <div
         className="landing-hero-card hero-card-animate orator-feature-practice-card"
         role="img"
-        aria-label="Live practice preview, word by word: Good communication grows through practice, patience, and a steady voice."
+        aria-label="Live practice preview, word by word: Good communication grows through practice, patience, and a steady voice. Each rehearsal builds clarity, confidence, and connection."
       >
         <div className="mini-reader-header" aria-hidden="true">
           <span className="mini-reader-pill">
