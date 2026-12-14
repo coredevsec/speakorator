@@ -209,6 +209,7 @@ function SiteFooter() {
               <Link to="/practice" search={{ tab: "speaking" }}>Practice Session</Link>
               <Link to="/saved-practices">Library</Link>
               <Link to="/voice-typing">Voice Typing</Link>
+              <Link to="/sign-up">Telemarketing</Link>
             </div>
             <div>
               <strong>Company</strong>

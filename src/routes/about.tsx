@@ -224,14 +224,14 @@ function AboutPage() {
       <section className="about-cta">
         <h2>Ready to make your next words count?</h2>
         <div className="about-cta-actions">
-          <Link to="/sign-up" className="landing-nav-cta about-primary-cta">
-            Ready to try Orator? Get started
-          </Link>
-          <div>
-            <a href="mailto:support@corenator.com" className="about-secondary-cta about-secondary-cta-visible">
-              Have a question? Get in touch
-            </a>
-          </div>
+          <span className="about-cta-item">
+            <span className="about-cta-lead">Ready to try Orator?</span>{" "}
+            <Link to="/sign-up" className="about-cta-text-link">Get started</Link>
+          </span>
+          <span className="about-cta-item">
+            <span className="about-cta-lead">Have a question?</span>{" "}
+            <a href="mailto:support@corenator.com" className="about-cta-text-link">Get in touch</a>
+          </span>
         </div>
       </section>
     </main>

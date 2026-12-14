@@ -1797,11 +1797,23 @@ section.orator-community-carousel > .orator-community-card {
   gap: 1rem;
   margin-top: 1.25rem;
 }
-.about-cta-actions > div {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 0.35rem;
+.about-cta-text-link {
+  color: #83f0dd;
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.about-cta-item {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 0.25rem;
+}
+.about-cta-lead {
+  color: #ffffff;
+}
+.about-cta-text-link:hover,
+.about-cta-text-link:focus-visible {
+  color: #b6fff1;
 }
 @media (max-width: 640px) {
   .about-hero {
@@ -2524,11 +2536,96 @@ section.orator-community-carousel > .orator-community-card {
 .orator-blog-start-link:focus-visible {
   color: #b6fff1;
 }
+.orator-support-page {
+  width: min(100% - 2rem, 1104px);
+  margin-inline: auto;
+  padding: clamp(3rem, 7vw, 5.5rem) 0;
+}
+.orator-support-heading {
+  margin-bottom: 2rem;
+  text-align: center;
+}
+.orator-support-heading .practice-kicker {
+  justify-content: center;
+}
+.orator-support-heading h1 {
+  margin: 0.75rem 0;
+  color: #f3f7fc;
+  font-family: var(--font-display);
+}
+.orator-support-heading > p:last-child {
+  max-width: 42rem;
+  margin-inline: auto;
+  color: #bfd0e6;
+}
+.orator-support-grid,
+.orator-support-guides {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1.2rem;
+}
+.orator-support-grid {
+  margin-top: 1.5rem;
+}
+.orator-support-guides {
+  margin-top: 1.2rem;
+}
+.orator-support-card {
+  display: flex;
+  min-height: 14rem;
+  flex-direction: column;
+  align-items: flex-start;
+}
+.orator-support-card .practice-kicker {
+  justify-content: flex-start;
+}
+.orator-support-card h2,
+.orator-support-faq h2 {
+  margin-top: 0.75rem;
+}
+.orator-support-card > p:not(.practice-kicker) {
+  color: #bfd0e6;
+  line-height: 1.65;
+}
+.orator-support-button {
+  display: inline-flex;
+  width: 100%;
+  justify-content: center;
+  margin-top: auto;
+  text-align: center;
+}
+.orator-support-faq ul,
+.orator-support-faq ol {
+  display: grid;
+  gap: 0.65rem;
+  margin: 1rem 0;
+  padding-left: 1.35rem;
+  color: #dfeaf7;
+  line-height: 1.65;
+}
+.orator-support-faq > p {
+  color: #dfeaf7;
+  line-height: 1.65;
+}
+.orator-support-faq a {
+  color: #83f0dd;
+  text-underline-offset: 3px;
+}
+.orator-support-privacy-note {
+  color: #bfd0e6 !important;
+}
 @media (max-width: 640px) {
   .orator-blog-grid {
     grid-template-columns: minmax(0, 1fr);
   }
   .orator-blog-card {
+    min-height: 0;
+  }
+  .orator-support-grid,
+  .orator-support-guides {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .orator-support-card {
     min-height: 0;
   }
 }
