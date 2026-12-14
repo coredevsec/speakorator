@@ -199,7 +199,7 @@ function SiteFooter() {
               <span>Orator</span>
             </Link>
             <div className="site-footer-brand-meta">
-              <p>By Corenator</p>
+              <a href="https://corenator.com" target="_blank" rel="noopener noreferrer">By Corenator</a>
             </div>
           </div>
 

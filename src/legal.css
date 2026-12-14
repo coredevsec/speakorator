@@ -64,11 +64,13 @@
   text-decoration: none;
 }
 
-.site-footer-brand p {
+.site-footer-brand p,
+.site-footer-brand-meta > a {
   max-width: 18rem;
   margin: 1.1rem 0 0;
   color: #cbd5e1;
   font-size: 0.95rem;
+  text-decoration: none;
 }
 
 .site-footer-brand-meta {

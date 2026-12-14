@@ -1868,14 +1868,30 @@ section.orator-community-carousel > .orator-community-card {
   padding-inline: 1rem;
   text-align: center;
 }
-.orator-between-section-cta .landing-nav-cta {
-  color: #0a1a27;
-}
-.landing-page .orator-action-cta {
-  border: 1px solid #83f0dd;
-  background: #83f0dd;
-  color: #07131f;
-  box-shadow: 0 5px 16px rgba(131, 240, 221, 0.16);
+.orator-action-cta,
+.landing-nav-cta,
+.site-navbar .account-menu > a.landing-nav-cta,
+.orator-between-section-cta .landing-nav-cta,
+.start-reading-button,
+.auth-submit,
+.google-auth-button,
+.auth-secondary-action,
+.settings-save,
+.settings-signout,
+.settings-billing-link,
+.account-primary-link,
+.billing-action,
+.save-practice-button,
+.workspace-save-button,
+.appearance-undo-button,
+.caller-continue-button,
+.not-found-primary,
+.about-secondary-cta-visible,
+.orator-support-button {
+  border: 1px solid #8de4d4;
+  background: transparent;
+  color: #8de4d4;
+  box-shadow: none;
   cursor: pointer;
   text-decoration: none;
   transition:
@@ -1886,26 +1902,105 @@ section.orator-community-carousel > .orator-community-card {
     transform 160ms ease,
     filter 160ms ease;
 }
+.orator-action-cta:hover:not(:disabled),
+.landing-nav-cta:hover:not(:disabled),
+.site-navbar .account-menu > a.landing-nav-cta:hover:not(:disabled),
+.orator-between-section-cta .landing-nav-cta:hover:not(:disabled),
+.start-reading-button:hover:not(:disabled),
+.auth-submit:hover:not(:disabled),
+.google-auth-button:hover:not(:disabled),
+.auth-secondary-action:hover:not(:disabled),
+.settings-save:hover:not(:disabled),
+.settings-signout:hover:not(:disabled),
+.settings-billing-link:hover:not(:disabled),
+.account-primary-link:hover:not(:disabled),
+.billing-action:hover:not(:disabled),
+.save-practice-button:hover:not(:disabled),
+.workspace-save-button:hover:not(:disabled),
+.appearance-undo-button:hover:not(:disabled),
+.caller-continue-button:hover:not(:disabled),
+.not-found-primary:hover:not(:disabled),
+.about-secondary-cta-visible:hover:not(:disabled),
+.orator-support-button:hover:not(:disabled) {
+  border-color: #8de4d4;
+  background: #8de4d4;
+  color: #07131f;
+  box-shadow: 0 5px 16px rgba(141, 228, 212, 0.16);
+  filter: none;
+}
 @media (hover: hover) {
-  .orator-action-cta:hover:not(:disabled) {
-    border-color: #83f0dd;
-    background: transparent;
-    color: #ffffff;
-    box-shadow: none;
+  .orator-action-cta:hover:not(:disabled),
+  .landing-nav-cta:hover:not(:disabled),
+  .site-navbar .account-menu > a.landing-nav-cta:hover:not(:disabled),
+  .orator-between-section-cta .landing-nav-cta:hover:not(:disabled),
+  .start-reading-button:hover:not(:disabled),
+  .auth-submit:hover:not(:disabled),
+  .google-auth-button:hover:not(:disabled),
+  .auth-secondary-action:hover:not(:disabled),
+  .settings-save:hover:not(:disabled),
+  .settings-signout:hover:not(:disabled),
+  .settings-billing-link:hover:not(:disabled),
+  .account-primary-link:hover:not(:disabled),
+  .billing-action:hover:not(:disabled),
+  .save-practice-button:hover:not(:disabled),
+  .workspace-save-button:hover:not(:disabled),
+  .appearance-undo-button:hover:not(:disabled),
+  .caller-continue-button:hover:not(:disabled),
+  .not-found-primary:hover:not(:disabled),
+  .about-secondary-cta-visible:hover:not(:disabled),
+  .orator-support-button:hover:not(:disabled) {
     filter: none;
     transform: translateY(-2px);
   }
 }
-.orator-action-cta:active:not(:disabled) {
-  border-color: #83f0dd;
-  background: transparent;
-  color: #ffffff;
-  box-shadow: none;
+.orator-action-cta:active:not(:disabled),
+.landing-nav-cta:active:not(:disabled),
+.site-navbar .account-menu > a.landing-nav-cta:active:not(:disabled),
+.orator-between-section-cta .landing-nav-cta:active:not(:disabled),
+.start-reading-button:active:not(:disabled),
+.auth-submit:active:not(:disabled),
+.google-auth-button:active:not(:disabled),
+.auth-secondary-action:active:not(:disabled),
+.settings-save:active:not(:disabled),
+.settings-signout:active:not(:disabled),
+.settings-billing-link:active:not(:disabled),
+.account-primary-link:active:not(:disabled),
+.billing-action:active:not(:disabled),
+.save-practice-button:active:not(:disabled),
+.workspace-save-button:active:not(:disabled),
+.appearance-undo-button:active:not(:disabled),
+.caller-continue-button:active:not(:disabled),
+.not-found-primary:active:not(:disabled),
+.about-secondary-cta-visible:active:not(:disabled),
+.orator-support-button:active:not(:disabled) {
+  border-color: #8de4d4;
+  background: #8de4d4;
+  color: #07131f;
+  box-shadow: 0 3px 12px rgba(141, 228, 212, 0.2);
   filter: none;
   transform: translateY(1px) scale(0.98);
 }
-.orator-action-cta:focus-visible {
-  outline: 2px solid #b6fff1;
+.orator-action-cta:focus-visible,
+.landing-nav-cta:focus-visible,
+.site-navbar .account-menu > a.landing-nav-cta:focus-visible,
+.orator-between-section-cta .landing-nav-cta:focus-visible,
+.start-reading-button:focus-visible,
+.auth-submit:focus-visible,
+.google-auth-button:focus-visible,
+.auth-secondary-action:focus-visible,
+.settings-save:focus-visible,
+.settings-signout:focus-visible,
+.settings-billing-link:focus-visible,
+.account-primary-link:focus-visible,
+.billing-action:focus-visible,
+.save-practice-button:focus-visible,
+.workspace-save-button:focus-visible,
+.appearance-undo-button:focus-visible,
+.caller-continue-button:focus-visible,
+.not-found-primary:focus-visible,
+.about-secondary-cta-visible:focus-visible,
+.orator-support-button:focus-visible {
+  outline: 2px solid #8de4d4;
   outline-offset: 3px;
 }
 .auth-page .auth-submit.orator-action-cta {
@@ -2139,4 +2234,19 @@ section.orator-community-carousel > .orator-community-card {
     translate: 0 -0.5rem;
     scale: 1.03;
   }
+}
+.telemarketing-card-section .practice-overview-text-link {
+  display: inline-flex;
+  width: auto;
+  margin-top: 0.85rem;
+  color: #83f0dd;
+  font-size: 0.84rem;
+  font-weight: 700;
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.2em;
+}
+.telemarketing-card-section .practice-overview-text-link:hover,
+.telemarketing-card-section .practice-overview-text-link:focus-visible {
+  color: #b6fff1;
 }

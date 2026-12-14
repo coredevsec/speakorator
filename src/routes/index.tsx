@@ -285,9 +285,9 @@ function LandingPage() {
             </p>
             <Link
               to="/speaking-practice"
-              className="practice-overview-link orator-action-cta"
+              className="practice-overview-text-link"
             >
-              Explore practice
+              Explore
             </Link>
           </article>
 
@@ -315,9 +315,9 @@ function LandingPage() {
             </p>
             <Link
               to="/telemarketing"
-              className="practice-overview-link orator-action-cta"
+              className="practice-overview-text-link"
             >
-              Explore practice
+              Explore
             </Link>
           </article>
         </div>
