@@ -187,7 +187,7 @@ function BlogPage() {
 
         <div className="orator-blog-cta">
           <h2>Ready to put these ideas into practice?</h2>
-          <Link to="/sign-up" className="landing-nav-cta orator-get-started" style={{ color: "#0a1a27" }}>
+          <Link to="/sign-up" className="orator-blog-start-link">
             Get Started
           </Link>
         </div>

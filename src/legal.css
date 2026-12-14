@@ -72,6 +72,9 @@
   font-size: 0.95rem;
   text-decoration: none;
 }
+.site-footer-brand-meta > a {
+  color: #83f0dd;
+}
 
 .site-footer-brand-meta {
   display: flex;
@@ -96,7 +99,7 @@
 
 .site-footer-columns strong {
   margin-bottom: 0.15rem;
-  color: #e2e8f0;
+  color: #83f0dd;
   font-size: 0.95rem;
 }
 

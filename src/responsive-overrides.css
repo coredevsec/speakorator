@@ -1337,7 +1337,7 @@
 }
 @media (min-width: 641px) {
   .telemarketing-card-section > .landing-feature-grid > :last-child {
-    grid-column: 2;
+    grid-column: 1 / -1;
   }
 }
 .orator-community-carousel {
@@ -2349,5 +2349,186 @@ section.orator-community-carousel > .orator-community-card {
   .landing-background-track,
   .landing-hero-background-track {
     animation: none;
+  }
+}
+.orator-status-page {
+  width: min(100% - 2rem, 920px);
+  margin-inline: auto;
+  padding: clamp(3rem, 7vw, 5.5rem) 0;
+  color: #dfeaf7;
+}
+.orator-status-heading {
+  margin-bottom: 2rem;
+  text-align: center;
+}
+.orator-status-heading .practice-kicker {
+  justify-content: center;
+}
+.orator-status-heading h1 {
+  margin: 0.75rem 0;
+  color: #f3f7fc;
+  font-family: var(--font-display);
+}
+.orator-status-heading > p:last-child {
+  color: #bfd0e6;
+}
+.orator-status-notice {
+  display: flex;
+  align-items: flex-start;
+  gap: 1rem;
+  padding: 1.25rem;
+  border: 1px solid rgba(255, 211, 111, 0.38);
+  border-radius: 6px;
+  background: rgba(255, 211, 111, 0.07);
+}
+.orator-status-indicator {
+  flex: 0 0 auto;
+  width: 0.7rem;
+  height: 0.7rem;
+  margin-top: 0.35rem;
+  border-radius: 50%;
+  background: #ffd36f;
+}
+.orator-status-notice h2,
+.orator-status-services h2,
+.orator-status-updates h2 {
+  margin: 0;
+  color: #f3f7fc;
+  font-family: var(--font-display);
+  font-size: 1.2rem;
+}
+.orator-status-notice p,
+.orator-status-updates p {
+  margin: 0.5rem 0 0;
+  line-height: 1.7;
+}
+.orator-status-services,
+.orator-status-updates {
+  margin-top: 2rem;
+}
+.orator-status-services ul {
+  margin: 1rem 0 0;
+  padding: 0;
+  border-top: 1px solid rgba(148, 163, 184, 0.24);
+  list-style: none;
+}
+.orator-status-services li {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1rem;
+  padding: 1rem 0;
+  border-bottom: 1px solid rgba(148, 163, 184, 0.24);
+}
+.orator-status-services h3 {
+  margin: 0;
+  color: #f3f7fc;
+  font-size: 1rem;
+}
+.orator-status-services li p {
+  margin: 0.35rem 0 0;
+  color: #bfd0e6;
+  line-height: 1.55;
+}
+.orator-status-unmonitored {
+  flex: 0 0 auto;
+  color: #ffd36f;
+  font-size: 0.85rem;
+}
+.orator-status-updates a {
+  color: #83f0dd;
+  text-underline-offset: 3px;
+}
+.orator-blog-page {
+  width: min(100% - 2rem, 1104px);
+  margin-inline: auto;
+  padding: clamp(3rem, 7vw, 5.5rem) 0;
+}
+.orator-blog-heading {
+  margin-bottom: 2rem;
+  text-align: center;
+}
+.orator-blog-heading .practice-kicker {
+  justify-content: center;
+}
+.orator-blog-heading h1 {
+  margin: 0.75rem 0;
+  color: #f3f7fc;
+  font-family: var(--font-display);
+}
+.orator-blog-heading > p:last-child {
+  max-width: 42rem;
+  margin-inline: auto;
+  color: #bfd0e6;
+}
+.orator-blog-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1.2rem;
+}
+.orator-blog-card {
+  min-height: 14rem;
+}
+.orator-blog-card .practice-kicker {
+  justify-content: flex-start;
+}
+.orator-blog-card h2 {
+  margin-top: 0.75rem;
+}
+.orator-blog-read-link,
+.orator-blog-back-link {
+  color: #83f0dd;
+  text-underline-offset: 3px;
+}
+.orator-blog-read-link {
+  display: inline-flex;
+  gap: 0.35rem;
+  margin-top: 0.9rem;
+  font-weight: 600;
+}
+.orator-blog-articles {
+  max-width: 760px;
+  margin: 3rem auto 0;
+}
+.orator-blog-article {
+  padding: 2rem 0;
+  border-top: 1px solid rgba(148, 163, 184, 0.24);
+  scroll-margin-top: 6rem;
+  color: #dfeaf7;
+}
+.orator-blog-article h2 {
+  margin: 0.6rem 0 0.9rem;
+  color: #f3f7fc;
+  font-family: var(--font-display);
+}
+.orator-blog-article p,
+.orator-blog-article li {
+  line-height: 1.75;
+}
+.orator-blog-article ol {
+  display: grid;
+  gap: 0.65rem;
+  padding-left: 1.4rem;
+}
+.orator-blog-back-link {
+  display: inline-block;
+  margin-top: 0.25rem;
+}
+.orator-blog-start-link {
+  color: #83f0dd;
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.orator-blog-start-link:hover,
+.orator-blog-start-link:focus-visible {
+  color: #b6fff1;
+}
+@media (max-width: 640px) {
+  .orator-blog-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .orator-blog-card {
+    min-height: 0;
   }
 }
