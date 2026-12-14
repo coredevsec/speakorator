@@ -2271,6 +2271,10 @@ section.orator-community-carousel > .orator-community-card {
   isolation: isolate;
   background-image: none;
 }
+.landing-home-page + .site-footer {
+  position: relative;
+  z-index: 1;
+}
 .landing-background-carousel {
   position: fixed;
   z-index: -1;
