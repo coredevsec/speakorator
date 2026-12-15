@@ -71,7 +71,7 @@ const homeStructuredData = {
       "@type": "WebSite",
       "@id": "https://orator.corenator.com/#website",
       name: "Orator by Corenator",
-      alternateName: "Orator",
+      alternateName: ["Orator", "Orator by Corenator"],
       url: "https://orator.corenator.com/",
     },
     {

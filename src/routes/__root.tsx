@@ -20,7 +20,7 @@ const websiteStructuredData = {
   "@type": "WebSite",
   "@id": "https://orator.corenator.com/#website",
   name: "Orator by Corenator",
-  alternateName: "Orator",
+  alternateName: ["Orator", "Orator by Corenator"],
   url: "https://orator.corenator.com/",
 };
 
@@ -130,6 +130,7 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
         rel: "stylesheet",
         href: legalCss,
       },
+      { rel: "icon", href: "/favicon.ico", type: "image/x-icon" },
       { rel: "icon", href: "/orator-mark.svg", type: "image/svg+xml", sizes: "any" },
       { rel: "icon", href: "/apple-touch-icon.png", type: "image/png", sizes: "180x180" },
       {
