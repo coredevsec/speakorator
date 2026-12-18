@@ -76,13 +76,13 @@ const homeStructuredData = {
     },
     {
       "@type": "SoftwareApplication",
-      "@id": "https://www.corenator.com/orator#software",
+      "@id": "https://orator.corenator.com/#software",
       name: "Orator by Corenator",
       applicationCategory: "BusinessApplication",
       operatingSystem: "Web",
       description:
         "Public-speaking and telemarketing practice app with a voice-following teleprompter, ready-made call scripts, simulated caller objections, and delivery feedback.",
-      url: "https://www.corenator.com/orator",
+      url: "https://orator.corenator.com/",
       sameAs: ["https://orator.corenator.com/"],
       creator: { "@id": "https://www.corenator.com/#organization" },
       publisher: { "@id": "https://www.corenator.com/#organization" },
